@@ -1,17 +1,6 @@
 import React from 'react';
-import { Code, Network, ArrowUp } from 'lucide-react';
-
-const FiverrIcon = ({ size = 20, className = "" }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="currentColor" 
-    width={size} 
-    height={size} 
-    className={className}
-  >
-    <path d="M19.062 10.428h-3.52v-1.87c0-.781.587-.936 1.055-.936h2.41V4.5h-3.21c-2.84 0-3.951 1.791-3.951 3.738v2.19H10.03v3.15h1.816v10.422h4.18V13.578h3.513l.477-3.15zM21 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
-  </svg>
-);
+import { ArrowUp } from 'lucide-react';
+import { GithubIcon, FiverrIcon, LinkedinIcon } from './Icons';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -19,34 +8,82 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-white/10 bg-surface/30 pt-16 pb-8 px-6 lg:px-12 relative z-10">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <footer className="relative bg-[#101525]/95 border-t border-[rgba(255,255,255,0.12)] py-12 px-6 sm:px-8 overflow-hidden select-none">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         
-        <div className="text-center md:text-left">
-          <a href="#" className="text-2xl font-heading font-bold text-gradient tracking-wider block mb-2">
-            MAHA<span className="text-text">.dev</span>
-          </a>
-          <p className="text-muted text-sm">© {new Date().getFullYear()} Maha Manisha M. All rights reserved.</p>
+        {/* Brand & Role */}
+        <div className="flex flex-col items-center md:items-start text-center md:text-left">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF634E] shadow-[0_0_8px_#FF634E]" />
+            <span className="text-lg font-serif font-black uppercase tracking-wider text-[#F4F1EA]">
+              MAHA MANISHA M
+            </span>
+          </div>
+          <p className="text-xs font-mono text-[#A8B0BF] mt-1 tracking-widest uppercase font-medium">
+            FULL STACK ARCHITECT • DISTRIBUTED SYSTEMS • AI/ML
+          </p>
         </div>
 
-        <button 
-          onClick={scrollToTop}
-          className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-muted hover:text-white transition-colors border border-white/10"
-          aria-label="Scroll to top"
-        >
-          <ArrowUp size={20} />
-        </button>
+        {/* Social Icons */}
+        <div className="flex items-center gap-6">
+          <a
+            href="https://github.com/MahaManisha"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[#A8B0BF] hover:text-[#FF634E] transition-colors p-2"
+            title="GitHub"
+            data-cursor="link"
+          >
+            <GithubIcon className="w-4 h-4" />
+          </a>
 
-        <div className="flex items-center gap-4">
-          <a href="https://github.com/MahaManisha" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/20 flex items-center justify-center text-muted hover:text-primary transition-colors border border-white/10" title="GitHub">
-            <Code size={20} />
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[#A8B0BF] hover:text-[#FF634E] transition-colors p-2"
+            title="LinkedIn"
+            data-cursor="link"
+          >
+            <LinkedinIcon size={16} />
           </a>
-          <a href="https://www.fiverr.com/s/P2KwBXA" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/5 hover:bg-emerald-500/20 flex items-center justify-center text-muted hover:text-emerald-400 transition-colors border border-white/10" title="Fiverr">
-            <FiverrIcon size={20} />
+
+          <a
+            href="https://www.fiverr.com/s/P2KwBXA"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[#A8B0BF] hover:text-[#FF634E] transition-colors p-2"
+            title="Fiverr"
+            data-cursor="link"
+          >
+            <FiverrIcon size={16} />
           </a>
-          <a href="#" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/5 hover:bg-secondary/20 flex items-center justify-center text-muted hover:text-secondary transition-colors border border-white/10" title="Network">
-            <Network size={20} />
+
+          <a
+            href="mailto:mahamanisha2005@gmail.com"
+            className="text-xs font-mono text-[#A8B0BF] hover:text-[#FF634E] transition-colors font-semibold"
+            data-cursor="link"
+          >
+            mahamanisha2005@gmail.com
           </a>
+        </div>
+
+        {/* Copyright & Back to Top */}
+        <div className="flex items-center gap-6">
+          <span className="text-xs font-mono text-[#A8B0BF]">
+            &copy; {new Date().getFullYear()} Maha Manisha
+          </span>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="group flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#1C2639] border border-[rgba(255,255,255,0.12)] hover:border-[#FF634E] text-xs font-mono text-[#F4F1EA] transition-all cursor-pointer"
+            data-cursor="link"
+            title="Back to Top"
+          >
+            <span>TOP</span>
+            <ArrowUp className="w-3.5 h-3.5 text-[#FF634E] group-hover:-translate-y-0.5 transition-transform" />
+          </button>
         </div>
 
       </div>

@@ -1,109 +1,238 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
-
-const FiverrIcon = ({ size = 24, className = "" }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="currentColor" 
-    width={size} 
-    height={size} 
-    className={className}
-  >
-    <path d="M19.062 10.428h-3.52v-1.87c0-.781.587-.936 1.055-.936h2.41V4.5h-3.21c-2.84 0-3.951 1.791-3.951 3.738v2.19H10.03v3.15h1.816v10.422h4.18V13.578h3.513l.477-3.15zM21 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
-  </svg>
-);
+import { Mail, Send, Check, Copy } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, FiverrIcon } from './Icons';
 
 const Contact = () => {
+  const [copied, setCopied] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+
+  const email = "mahamanisha2005@gmail.com";
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+    setSent(true);
+    setTimeout(() => {
+      setSent(false);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    }, 4000);
+  };
+
   return (
-    <section id="contact" className="py-24 px-6 lg:px-12 relative z-10">
-      <div className="max-w-4xl mx-auto">
+    <section 
+      id="contact" 
+      className="relative py-16 sm:py-20 bg-[#141B2D] text-[#F4F1EA] overflow-hidden border-t border-[rgba(255,255,255,0.12)] select-none"
+    >
+      {/* Background Radial Glow */}
+      <div 
+        aria-hidden="true" 
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[850px] h-[350px] rounded-full blur-[190px] pointer-events-none opacity-20"
+        style={{ background: 'radial-gradient(ellipse, rgba(255, 99, 78, 0.25) 0%, transparent 80%)' }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
+        
+        {/* Section Counter Tag */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="flex items-center gap-3 mb-4"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">Let's <span className="text-gradient">Connect</span></h2>
-          <p className="text-muted text-lg max-w-2xl mx-auto">
-            Whether you have a question, a project idea, or just want to say hi, I'll try my best to get back to you!
-          </p>
+          <span className="w-8 h-[2px] bg-[#FF634E]"></span>
+          <span className="text-xs font-mono tracking-widest text-[#FF634E] uppercase font-bold">
+            08 / INITIATE CONTACT
+          </span>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          
+          {/* Left Column: Huge Headline & Direct Channels */}
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className="lg:col-span-6 flex flex-col justify-between space-y-8"
           >
-            <div className="glass-card p-6 rounded-2xl flex items-center gap-6">
-              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20 shrink-0">
-                <Mail size={24} />
-              </div>
-              <div>
-                <p className="text-sm text-muted mb-1 uppercase tracking-wider">Email</p>
-                <a href="mailto:mahamanisha2005@gmail.com" className="text-lg font-medium hover:text-primary transition-colors">mahamanisha2005@gmail.com</a>
+            <div>
+              <h3 className="text-4xl sm:text-6xl md:text-7xl font-serif font-black uppercase tracking-tight text-[#F4F1EA] leading-[1.02]">
+                LET'S BUILD <br />
+                <span className="text-[#FF634E]">
+                  SOMETHING
+                </span> <br />
+                EXTRAORDINARY.
+              </h3>
+              <p className="mt-6 text-base sm:text-lg text-[#A8B0BF] font-normal max-w-md leading-relaxed">
+                Have a platform architecture, full-stack application, freelance inquiry, or collaboration idea? Let's turn it into reality.
+              </p>
+            </div>
+
+            {/* Direct Email Card with Copy Button */}
+            <div className="p-6 rounded-2xl bg-[#1C2639]/75 border border-[rgba(255,255,255,0.12)] hover:border-[#FF634E] transition-colors shadow-[0_15px_35px_rgba(0,0,0,0.35)]">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-3 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#FF634E]">
+                    <Mail className="w-5 h-5 text-[#FF634E]" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#A8B0BF] block">
+                      DIRECT INQUIRIES
+                    </span>
+                    <a 
+                      href={`mailto:${email}`}
+                      className="text-sm sm:text-base font-bold text-[#F4F1EA] hover:text-[#FF634E] transition-colors font-mono"
+                    >
+                      {email}
+                    </a>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="p-2.5 rounded-lg bg-[#101525] border border-[rgba(255,255,255,0.12)] hover:border-[#FF634E] text-[#F4F1EA] transition-colors cursor-pointer"
+                  title="Copy email to clipboard"
+                  data-cursor="pointer"
+                >
+                  {copied ? <Check className="w-4 h-4 text-[#FF634E]" /> : <Copy className="w-4 h-4 text-[#A8B0BF]" />}
+                </button>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl flex items-center gap-6">
-              <div className="w-14 h-14 rounded-full bg-secondary/10 flex items-center justify-center text-secondary border border-secondary/20 shrink-0">
-                <Phone size={24} />
-              </div>
-              <div>
-                <p className="text-sm text-muted mb-1 uppercase tracking-wider">Phone</p>
-                <a href="tel:+919025425900" className="text-lg font-medium hover:text-secondary transition-colors">+91 9025425900</a>
-              </div>
+            {/* Social Direct Links */}
+            <div className="pt-2 flex flex-wrap gap-4">
+              <a
+                href="https://github.com/MahaManisha"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1C2639]/80 border border-[rgba(255,255,255,0.12)] hover:bg-[#FF634E] hover:text-[#141B2D] text-xs font-mono text-[#F4F1EA] transition-colors shadow-sm"
+                data-cursor="link"
+              >
+                <GithubIcon size={16} />
+                <span>GitHub Profile</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1C2639]/80 border border-[rgba(255,255,255,0.12)] hover:bg-[#FF634E] hover:text-[#141B2D] text-xs font-mono text-[#F4F1EA] transition-colors shadow-sm"
+                data-cursor="link"
+              >
+                <LinkedinIcon size={16} />
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href="https://www.fiverr.com/s/P2KwBXA"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1C2639]/80 border border-[rgba(255,255,255,0.12)] hover:bg-[#FF634E] hover:text-[#141B2D] text-xs font-mono text-[#F4F1EA] transition-colors shadow-sm"
+                data-cursor="link"
+              >
+                <FiverrIcon size={16} />
+                <span>Fiverr Orders</span>
+              </a>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl flex items-center gap-6">
-              <div className="w-14 h-14 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 border border-blue-500/20 shrink-0">
-                <MapPin size={24} />
-              </div>
-              <div>
-                <p className="text-sm text-muted mb-1 uppercase tracking-wider">Location</p>
-                <p className="text-lg font-medium">Tamil Nadu, India</p>
-              </div>
-            </div>
-
-            <div className="glass-card p-6 rounded-2xl flex items-center gap-6">
-              <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 border border-emerald-500/20 shrink-0">
-                <FiverrIcon size={24} />
-              </div>
-              <div>
-                <p className="text-sm text-muted mb-1 uppercase tracking-wider">Freelance</p>
-                <a href="https://www.fiverr.com/s/P2KwBXA" target="_blank" rel="noreferrer" className="text-lg font-medium hover:text-emerald-400 transition-colors">Hire me on Fiverr</a>
-              </div>
-            </div>
           </motion.div>
 
-          <motion.form 
-            initial={{ opacity: 0, x: 20 }}
+          {/* Right Column: Minimalist Editorial Form */}
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="glass-card p-8 rounded-3xl"
-            onSubmit={(e) => e.preventDefault()}
+            className="lg:col-span-6"
           >
-            <div className="space-y-4">
+            <form onSubmit={handleSubmit} className="p-8 sm:p-10 rounded-2xl bg-[#1C2639]/75 border border-[rgba(255,255,255,0.12)] shadow-[0_20px_45px_rgba(0,0,0,0.4)] space-y-6">
+              
               <div>
-                <label className="block text-sm font-medium text-muted mb-2">Name</label>
-                <input type="text" className="w-full bg-surface/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors text-white" placeholder="John Doe" />
+                <label className="block text-xs font-mono tracking-wider uppercase text-[#A8B0BF] mb-2 font-semibold">
+                  YOUR NAME
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="e.g. Elena Rostova"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-sm font-sans focus:outline-none focus:border-[#FF634E] focus:ring-1 focus:ring-[#FF634E] transition-colors placeholder:text-[#A8B0BF]/60"
+                />
               </div>
+
               <div>
-                <label className="block text-sm font-medium text-muted mb-2">Email</label>
-                <input type="email" className="w-full bg-surface/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors text-white" placeholder="john@example.com" />
+                <label className="block text-xs font-mono tracking-wider uppercase text-[#A8B0BF] mb-2 font-semibold">
+                  EMAIL ADDRESS
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="e.g. elena@studio.com"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-sm font-sans focus:outline-none focus:border-[#FF634E] focus:ring-1 focus:ring-[#FF634E] transition-colors placeholder:text-[#A8B0BF]/60"
+                />
               </div>
+
               <div>
-                <label className="block text-sm font-medium text-muted mb-2">Message</label>
-                <textarea rows="4" className="w-full bg-surface/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors text-white resize-none" placeholder="Your message..."></textarea>
+                <label className="block text-xs font-mono tracking-wider uppercase text-[#A8B0BF] mb-2 font-semibold">
+                  SUBJECT
+                </label>
+                <input
+                  type="text"
+                  value={formData.subject}
+                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  placeholder="e.g. Full-Stack Architecture / Project Proposal"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-sm font-sans focus:outline-none focus:border-[#FF634E] focus:ring-1 focus:ring-[#FF634E] transition-colors placeholder:text-[#A8B0BF]/60"
+                />
               </div>
-              <button className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 mt-4 shadow-lg shadow-primary/25">
-                Send Message <Send size={18} />
+
+              <div>
+                <label className="block text-xs font-mono tracking-wider uppercase text-[#A8B0BF] mb-2 font-semibold">
+                  PROJECT SPECIFICATION OR MESSAGE
+                </label>
+                <textarea
+                  required
+                  rows={4}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Outline your vision, engineering requirements, or timeline..."
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-sm font-sans focus:outline-none focus:border-[#FF634E] focus:ring-1 focus:ring-[#FF634E] transition-colors placeholder:text-[#A8B0BF]/60 resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={sent}
+                className="w-full py-4 rounded-xl bg-[#FF634E] hover:bg-[#FF9A80] text-[#141B2D] font-serif font-bold tracking-wider uppercase text-sm transition-all duration-300 shadow-[0_0_20px_rgba(255,101,74,0.4)] flex items-center justify-center gap-2 cursor-pointer"
+                data-cursor="pointer"
+              >
+                {sent ? (
+                  <>
+                    <Check className="w-4 h-4 text-[#141B2D]" />
+                    <span>TRANSMISSION RECEIVED</span>
+                  </>
+                ) : (
+                  <>
+                    <span>SEND MESSAGE</span>
+                    <Send className="w-4 h-4 text-[#141B2D]" />
+                  </>
+                )}
               </button>
-            </div>
-          </motion.form>
+
+            </form>
+          </motion.div>
+
         </div>
+
       </div>
     </section>
   );

@@ -1,143 +1,256 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Code, Network } from 'lucide-react';
-
-const FiverrIcon = ({ size = 22, className = "" }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="currentColor" 
-    width={size} 
-    height={size} 
-    className={className}
-  >
-    <path d="M19.062 10.428h-3.52v-1.87c0-.781.587-.936 1.055-.936h2.41V4.5h-3.21c-2.84 0-3.951 1.791-3.951 3.738v2.19H10.03v3.15h1.816v10.422h4.18V13.578h3.513l.477-3.15zM21 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
-  </svg>
-);
+import { ArrowUpRight, Mail, FileText } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, FiverrIcon } from './Icons';
+import Profile3D from './Profile3D';
+import RoleRotator from './RoleRotator';
+import TechTicker from './TechTicker';
 
 const Hero = () => {
   return (
-    <section className="min-h-screen flex items-center justify-center pt-20 px-6 lg:px-12">
-      <div className="max-w-7xl w-full grid lg:grid-cols-2 gap-12 items-center">
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+    <section 
+      id="hero" 
+      className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden pt-24 sm:pt-28 lg:pt-[105px] pb-0 bg-[#141B2D] select-none"
+    >
+      {/* 1. Multi-Tier Layered Cinematic Radial Gradients for Deep Navy Volumetric Space */}
+      <div 
+        aria-hidden="true" 
+        className="absolute -top-28 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] rounded-full blur-[170px] pointer-events-none opacity-45 -z-10"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(26, 35, 58, 0.90) 0%, rgba(16, 21, 37, 0.55) 50%, transparent 75%)'
+        }}
+      />
+      <div 
+        aria-hidden="true" 
+        className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[800px] h-[600px] sm:h-[800px] rounded-full blur-[190px] pointer-events-none opacity-30 -z-10"
+        style={{
+          background: 'radial-gradient(circle, rgba(255, 99, 78, 0.24) 0%, rgba(20, 27, 45, 0) 70%)'
+        }}
+      />
+      <div 
+        aria-hidden="true" 
+        className="absolute bottom-1/4 right-1/4 translate-x-1/3 translate-y-1/3 w-[550px] sm:w-[750px] h-[550px] sm:h-[750px] rounded-full blur-[190px] pointer-events-none opacity-25 -z-10"
+        style={{
+          background: 'radial-gradient(circle, rgba(255, 154, 128, 0.20) 0%, rgba(20, 27, 45, 0) 70%)'
+        }}
+      />
+
+      {/* 2. Flowing Coral Light Ribbons (Cinematic Automotive & High-Tech Styling) */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
+        <svg 
+          className="absolute w-full h-full min-w-[1200px] opacity-40 light-ribbon"
+          viewBox="0 0 1440 900" 
+          fill="none" 
+          xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Mobile Profile Image (Hidden on Desktop) */}
-          <motion.div 
-            whileHover={{ scale: 1.05 }}
-            className="lg:hidden w-24 h-24 mb-6 rounded-full p-[2px] bg-gradient-to-tr from-primary to-secondary shadow-lg shadow-primary/20"
-          >
-            <div className="w-full h-full rounded-full overflow-hidden border-2 border-background bg-surface">
-              <img src="/profile.jpg" alt="Maha Manisha M" className="w-full h-full object-cover" />
-            </div>
-          </motion.div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-white/10 mb-6">
-            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-            <span className="text-xs font-medium text-muted uppercase tracking-wider">Full Stack Developer | MERN & Spring Boot</span>
-          </div>
-          
-          <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight mb-6">
-            Building <span className="text-gradient">scalable web applications</span> and solving real-world problems with clean code.
-          </h1>
-          
-          <p className="text-lg text-muted mb-8 max-w-lg leading-relaxed">
-            Hi, I'm <strong className="text-white font-medium">Maha Manisha M</strong>, a Computer Science Engineering student passionate about developing impactful digital solutions using modern technologies.
-          </p>
+          <defs>
+            <linearGradient id="ribbonGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FF634E" stopOpacity="0" />
+              <stop offset="35%" stopColor="#FF634E" stopOpacity="0.8" />
+              <stop offset="55%" stopColor="#FF9A80" stopOpacity="0.9" />
+              <stop offset="75%" stopColor="#FF634E" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#FF9A80" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="ribbonGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#FF9A80" stopOpacity="0" />
+              <stop offset="30%" stopColor="#FF9A80" stopOpacity="0.6" />
+              <stop offset="60%" stopColor="#FF634E" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#FF634E" stopOpacity="0" />
+            </linearGradient>
+            <filter id="ribbonGlow1" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="28" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+            <filter id="ribbonGlow2" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="34" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <a href="#projects" className="px-6 py-3 rounded-full bg-primary text-white font-medium flex items-center gap-2 hover:bg-primary/90 transition-colors shadow-lg shadow-primary/25">
-              View Projects <ArrowRight size={18} />
-            </a>
-            <a href="https://www.fiverr.com/s/P2KwBXA" target="_blank" rel="noreferrer" className="px-6 py-3 rounded-full bg-emerald-600 text-white font-medium flex items-center gap-2 hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-600/25">
-              <FiverrIcon size={18} /> Freelance on Fiverr
-            </a>
-            <a href="/resume.pdf" download className="px-6 py-3 rounded-full bg-surface border border-white/10 text-white font-medium flex items-center gap-2 hover:bg-white/5 transition-colors">
-              <Download size={18} /> Resume
-            </a>
-          </div>
+          {/* Ribbon 1: Sweeps from top-left, curves dynamically behind portrait */}
+          <path 
+            d="M -100,120 C 350,80 550,420 920,380 C 1200,350 1350,550 1600,520" 
+            stroke="url(#ribbonGrad1)" 
+            strokeWidth="14" 
+            strokeLinecap="round" 
+            filter="url(#ribbonGlow1)" 
+          />
 
-          <div className="flex items-center gap-6 mt-12">
-            <p className="text-sm font-medium text-muted uppercase tracking-widest">Connect</p>
-            <div className="h-px w-12 bg-white/10"></div>
-            <a href="https://github.com/MahaManisha" target="_blank" rel="noreferrer" className="text-muted hover:text-white transition-colors" title="GitHub">
-              <Code size={22} />
-            </a>
-            <a href="https://www.fiverr.com/s/P2KwBXA" target="_blank" rel="noreferrer" className="text-muted hover:text-emerald-400 transition-colors" title="Fiverr">
-              <FiverrIcon size={22} />
-            </a>
-            <a href="#" target="_blank" rel="noreferrer" className="text-muted hover:text-secondary transition-colors" title="Network">
-              <Network size={22} />
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative hidden lg:block"
-        >
-          {/* Decorative geometric shapes for a techy premium feel */}
-          <div className="relative w-full aspect-square max-w-md mx-auto">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-full blur-3xl animate-pulse"></div>
-            
-            {/* Desktop Profile Image - Overlapping the top-left of the card */}
-            <motion.div 
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 100, delay: 0.5 }}
-              whileHover={{ scale: 1.05 }}
-              className="absolute -top-10 -left-10 z-20 w-36 h-36 rounded-full p-[3px] bg-gradient-to-tr from-primary to-secondary shadow-2xl shadow-primary/30"
-            >
-              <div className="w-full h-full rounded-full overflow-hidden border-4 border-background bg-surface">
-                <img src="/profile.jpg" alt="Maha Manisha M" className="w-full h-full object-cover" />
-              </div>
-            </motion.div>
-
-            <div className="absolute inset-4 glass-card rounded-2xl flex flex-col justify-between p-8 border-t border-l border-white/20 transform rotate-3 hover:rotate-0 transition-transform duration-500">
-              <div className="flex justify-between items-start">
-                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center">
-                  <span className="text-primary font-bold text-xl">&lt;/&gt;</span>
-                </div>
-                <span className="text-xs font-mono text-muted">v2.0.27</span>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold leading-tight mb-1 text-white">Computer Science <br/>& Engineering</h3>
-                <p className="text-sm text-muted mb-5">National Engineering College</p>
-                
-                <div className="inline-block px-3 py-1.5 rounded-md bg-secondary/10 border border-secondary/20 mb-5">
-                  <span className="text-xs font-bold text-secondary tracking-wider">CGPA: 8.36</span>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-2 py-1 rounded bg-white/5 border border-white/5 text-xs text-primary font-mono hover:bg-primary/20 hover:border-primary/30 transition-all cursor-default">React</span>
-                  <span className="px-2 py-1 rounded bg-white/5 border border-white/5 text-xs text-green-400 font-mono hover:bg-green-400/20 hover:border-green-400/30 transition-all cursor-default">Node.js</span>
-                  <span className="px-2 py-1 rounded bg-white/5 border border-white/5 text-xs text-blue-400 font-mono hover:bg-blue-400/20 hover:border-blue-400/30 transition-all cursor-default">Python</span>
-                  <span className="px-2 py-1 rounded bg-white/5 border border-white/5 text-xs text-orange-400 font-mono hover:bg-orange-400/20 hover:border-orange-400/30 transition-all cursor-default">MySQL</span>
-                </div>
-              </div>
-            </div>
-            {/* Floating elements */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
-              transition={{ 
-                opacity: { duration: 0.5, delay: 0.6 },
-                scale: { duration: 0.5, delay: 0.6 },
-                y: { repeat: Infinity, duration: 4, ease: "easeInOut", delay: 1 } 
-              }}
-              whileHover={{ scale: 1.05 }}
-              className="absolute -top-8 -right-8 glass-card p-5 rounded-2xl shadow-2xl border border-primary/20 group cursor-default"
-            >
-              <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300 rounded-2xl blur-lg -z-10"></div>
-              <div className="text-sm font-bold text-white group-hover:text-primary transition-colors duration-300">Full Stack Developer</div>
-              <div className="text-xs text-muted font-medium mt-1">MERN & Spring Boot</div>
-            </motion.div>
-          </div>
-        </motion.div>
+          {/* Ribbon 2: Secondary fine aerodynamic ribbon sweeping from bottom-center */}
+          <path 
+            d="M 100,850 C 450,780 700,560 1020,520 C 1250,490 1420,280 1580,220" 
+            stroke="url(#ribbonGrad2)" 
+            strokeWidth="8" 
+            strokeLinecap="round" 
+            filter="url(#ribbonGlow2)" 
+          />
+        </svg>
       </div>
+
+      {/* 3. Outer Edge Volumetric Light Streaks */}
+      <div 
+        aria-hidden="true"
+        className="light-streak absolute -top-12 -left-20 w-[440px] sm:w-[600px] h-[150px] pointer-events-none -z-10"
+        style={{
+          '--rot': '-25deg',
+          background: 'radial-gradient(ellipse at center, rgba(255, 99, 78, 0.45) 0%, rgba(255, 154, 128, 0.20) 45%, transparent 75%)',
+          filter: 'blur(35px)',
+          transform: 'rotate(-25deg)',
+        }}
+      />
+      <div 
+        aria-hidden="true"
+        className="light-streak absolute bottom-20 -right-24 w-[480px] sm:w-[640px] h-[160px] pointer-events-none -z-10"
+        style={{
+          '--rot': '-35deg',
+          background: 'radial-gradient(ellipse at center, rgba(255, 99, 78, 0.38) 0%, rgba(255, 154, 128, 0.14) 50%, transparent 80%)',
+          filter: 'blur(45px)',
+          transform: 'rotate(-35deg)',
+          animationDelay: '-5.2s'
+        }}
+      />
+
+      {/* 4. Precision Subtle Architectural Grid */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-35 pointer-events-none -z-10" />
+
+      {/* 5. Main Hero Two-Column Content Layout */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full flex-grow flex flex-col justify-center">
+        
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center pt-2 sm:pt-4 pb-8 sm:pb-12">
+          
+          {/* LEFT SIDE – PERSONAL INTRODUCTION */}
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="lg:col-span-6 flex flex-col justify-center space-y-5 text-left"
+          >
+            {/* Small Academic Badge with Moving Glass Reflection */}
+            <div className="gloss-reflection inline-flex items-center gap-2.5 px-4 py-1.5 bg-gradient-to-r from-[#1A233A]/85 to-[#101525]/85 border border-[rgba(255,99,78,0.28)] rounded-full self-start shadow-[0_4px_20px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.18)] backdrop-blur-md">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF634E] shadow-[0_0_10px_#FF634E] animate-pulse shrink-0" />
+              <span className="text-[11px] font-mono tracking-widest text-[#F4F1EA] uppercase font-bold">
+                CSE '27 | NATIONAL ENGINEERING COLLEGE
+              </span>
+            </div>
+
+            {/* Typography Header */}
+            <div className="space-y-1">
+              <p className="text-xs sm:text-sm font-mono text-[#A8B0BF] tracking-[0.28em] uppercase font-bold">
+                PORTFOLIO OF
+              </p>
+
+              <h1 className="text-5xl sm:text-7xl xl:text-8xl font-serif font-black tracking-tight uppercase leading-[0.98] text-[#F4F1EA]">
+                MAHA <br />
+                <span className="text-[#FF634E] drop-shadow-[0_0_28px_rgba(255,99,78,0.40)]">
+                  MANISHA M
+                </span>
+              </h1>
+
+              {/* Animated Role Rotator with Complete Phrases */}
+              <div className="pt-2">
+                <RoleRotator />
+              </div>
+            </div>
+
+            {/* Introduction with Coral Highlighted Terms */}
+            <p className="text-sm sm:text-base text-[#A8B0BF] font-normal leading-relaxed max-w-xl">
+              Building <span className="text-[#FF634E] font-semibold">scalable full-stack applications</span> and <span className="text-[#FF9A80] font-semibold">intelligent AI-powered solutions</span>. Passionate about developing <span className="text-[#F4F1EA] font-semibold">modern web applications</span>, <span className="text-[#FF634E] font-semibold">machine learning systems</span>, <span className="text-[#FF9A80] font-semibold">computer vision solutions</span> and <span className="text-[#F4F1EA] font-semibold">reliable software architectures</span>.
+            </p>
+
+            {/* CTA Buttons with Glossy Reflection & Soft Glow Shadows */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* 1. CONTACT ME - Glossy Electric Coral Gradient CTA */}
+              <a
+                href="#contact"
+                className="gloss-button px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FF634E] via-[#FF755E] to-[#FF523B] text-[#101525] text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_0_25px_rgba(255,99,78,0.45),0_10px_25px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.45)] hover:shadow-[0_0_38px_rgba(255,99,78,0.7),0_15px_30px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.65)] hover:-translate-y-0.5 flex items-center gap-2 shrink-0 cursor-pointer"
+                data-cursor="pointer"
+              >
+                <Mail className="w-4 h-4 text-[#101525]" />
+                <span>CONTACT ME</span>
+              </a>
+
+              {/* 2. VIEW PROJECTS - Smoked Glass Secondary with Inset Bevel */}
+              <a
+                href="#projects"
+                className="gloss-button px-6 py-3.5 rounded-xl bg-gradient-to-br from-[#1A233A]/75 to-[#101525]/85 backdrop-blur-md border border-[rgba(255,99,78,0.25)] hover:border-[#FF634E] text-[#F4F1EA] hover:text-[#FF9A80] text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_8px_20px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.14)] hover:shadow-[0_0_22px_rgba(255,99,78,0.35),inset_0_1px_1px_rgba(255,255,255,0.28)] hover:-translate-y-0.5 flex items-center gap-2 shrink-0 cursor-pointer"
+                data-cursor="pointer"
+              >
+                <span>VIEW PROJECTS</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF634E]" />
+              </a>
+
+              {/* 3. RESUME - Outlined Glass Secondary */}
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="gloss-button px-6 py-3.5 rounded-xl bg-gradient-to-br from-[#1A233A]/55 to-[#101525]/65 backdrop-blur-md border border-[rgba(255,255,255,0.14)] hover:border-[#FF634E] text-[#F4F1EA] hover:text-[#FF9A80] text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_8px_20px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.10)] hover:shadow-[0_0_22px_rgba(255,99,78,0.35)] hover:-translate-y-0.5 flex items-center gap-2 shrink-0 cursor-pointer"
+                data-cursor="pointer"
+              >
+                <FileText className="w-4 h-4 text-[#FF9A80]" />
+                <span>RESUME</span>
+              </a>
+            </div>
+
+            {/* Social Channels */}
+            <div className="flex items-center gap-4 pt-3 text-xs font-mono text-[#A8B0BF]">
+              <span className="uppercase tracking-widest text-[11px] font-bold text-[#F4F1EA]">PROFILES:</span>
+              <a 
+                href="https://github.com/MahaManisha" 
+                target="_blank" 
+                rel="noreferrer"
+                className="hover:text-[#FF634E] transition-colors flex items-center gap-1.5"
+                data-cursor="link"
+              >
+                <GithubIcon size={14} className="text-[#FF634E]" />
+                <span>GitHub</span>
+              </a>
+              <span>&bull;</span>
+              <a 
+                href="https://www.fiverr.com/s/P2KwBXA" 
+                target="_blank" 
+                rel="noreferrer"
+                className="hover:text-[#FF634E] transition-colors flex items-center gap-1.5"
+                data-cursor="link"
+              >
+                <FiverrIcon size={14} className="text-[#FF9A80]" />
+                <span>Fiverr</span>
+              </a>
+              <span>&bull;</span>
+              <a 
+                href="https://www.linkedin.com" 
+                target="_blank" 
+                rel="noreferrer"
+                className="hover:text-[#FF634E] transition-colors flex items-center gap-1.5"
+                data-cursor="link"
+              >
+                <LinkedinIcon size={14} className="text-[#FF634E]" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
+          </motion.div>
+
+          {/* RIGHT SIDE – 3D INTERACTIVE PORTRAIT & FLOATING CARDS */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, ease: "easeOut", delay: 0.2 }}
+            className="lg:col-span-6 flex items-center justify-center relative w-full"
+          >
+            <Profile3D />
+          </motion.div>
+
+        </div>
+
+      </div>
+
+      {/* 6. Continuous Technology Ticker at the Section Bottom */}
+      <div className="relative z-10 w-full mt-auto">
+        <TechTicker />
+      </div>
+
     </section>
   );
 };

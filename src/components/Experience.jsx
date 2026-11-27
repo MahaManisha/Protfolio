@@ -1,220 +1,203 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, BookOpen, Shield, Cloud, Database, CheckCircle, ExternalLink } from 'lucide-react';
+import { Briefcase, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 const Experience = () => {
-  const education = [
+  const experiences = [
     {
-      degree: "B.E. Computer Science and Engineering",
-      institution: "National Engineering College, Kovilpatti",
-      period: "2023 - 2027",
-      score: "CGPA: 8.36"
+      role: "Software Engineering Intern — Enterprise Systems",
+      company: "Infosys Springboard",
+      period: "2026",
+      badge: "ENTERPRISE INTERNSHIP",
+      link: "https://github.com/MahaManisha/Government-Subsidy-Grant-Disbursement-Tracking-System.git",
+      description: "Engineered an enterprise-grade Government Subsidy & Grant Disbursement Tracking System with Spring Boot 3, Java 21, PostgreSQL, and Spring Security. Implemented multi-tier role routing, automated eligibility calculations, and anti-fraud disbursement controls.",
+      highlights: [
+        "Designed secure RESTful services in Spring Boot with Spring Security JWT authentication and role-based access control.",
+        "Implemented PostgreSQL relational persistence with Spring Data JPA and Hibernate transaction management.",
+        "Prevented double-payment vulnerabilities with automated grant status verification and audit logging pipelines."
+      ],
+      skills: ["Spring Boot", "Java 21", "PostgreSQL", "Spring Security", "JWT", "REST APIs", "Hibernate"]
     },
     {
-      degree: "HSC (Maths and Computer Science)",
-      institution: "St Ann's Matric Higher Secondary School, Panagudi",
-      period: "2021 - 2023",
-      score: "Score: 87%"
-    }
-  ];
-
-  const certificationGroups = [
-    {
-      category: "Honors & Achievements",
-      icon: <Award size={20} className="text-yellow-400" />,
-      items: [
-        { 
-          name: "NPTEL Discipline Star", 
-          issuer: "NPTEL", 
-          year: "2025", 
-          featured: true,
-          link: "https://drive.google.com/file/d/1your-discipline-star-id/view?usp=sharing"
-        },
-        { 
-          name: "Technical English for Engineers", 
-          issuer: "NPTEL", 
-          year: "2024", 
-          featured: false,
-          link: "https://drive.google.com/file/d/1your-technical-english-id/view?usp=sharing"
-        }
-      ]
+      role: "Machine Learning Project Trainee",
+      company: "Gradious",
+      period: "2024 — 2025",
+      badge: "ML & DATA SCIENCE",
+      link: "https://github.com/MahaManisha",
+      description: "Implemented unsupervised cohort segmentation algorithms on a 3,000-record student performance dataset using Scikit-Learn, evaluating cluster validity and extracting actionable academic insights.",
+      highlights: [
+        "Implemented K-Means clustering with StandardScaler preprocessing, outlier handling, and missing-value imputation.",
+        "Evaluated optimal cluster counts using the Elbow Method (inertia minimization) and Silhouette Analysis.",
+        "Generated multi-dimensional cluster distributions and visual scatter plots with Matplotlib and Seaborn."
+      ],
+      skills: ["Python", "Scikit-Learn", "K-Means", "Pandas", "NumPy", "Data Preprocessing", "Matplotlib"]
     },
     {
-      category: "Security & Cryptography",
-      icon: <Shield size={20} className="text-primary" />,
-      items: [
-        { name: "Cryptography", issuer: "Infosys", year: "2025", featured: true },
-        { 
-          name: "Privacy & Security in Online Social Media", 
-          issuer: "NPTEL", 
-          year: "2025", 
-          featured: false,
-          link: "https://drive.google.com/file/d/1your-privacy-security-id/view?usp=sharing"
-        }
-      ]
+      role: "Freelance Full Stack Developer",
+      company: "Fiverr / Global Clients",
+      period: "2024 — PRESENT",
+      badge: "CLIENT DELIVERABLES",
+      link: "https://www.fiverr.com/s/P2KwBXA",
+      description: "Architecting and delivering full-stack web applications, RESTful APIs, and custom frontend systems for international clients. Focusing on clean code, responsive UX, and rapid turnaround.",
+      highlights: [
+        "Delivered responsive web interfaces using React, Tailwind CSS, and Node.js backend services.",
+        "Engineered database schemas in MongoDB and MySQL with secure user authentication and API test coverage.",
+        "Maintained 100% on-time milestone delivery with clear client communication and documented codebases."
+      ],
+      skills: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "REST APIs"]
     },
     {
-      category: "Cloud & IoT",
-      icon: <Cloud size={20} className="text-secondary" />,
-      items: [
-        { 
-          name: "Cloud Computing", 
-          issuer: "NPTEL", 
-          year: "2024", 
-          featured: false,
-          link: "https://drive.google.com/file/d/1your-cloud-computing-id/view?usp=sharing"
-        },
-        { 
-          name: "Introduction to IoT", 
-          issuer: "NPTEL", 
-          year: "2024", 
-          featured: false,
-          link: "https://drive.google.com/file/d/1your-iot-id/view?usp=sharing"
-        },
-        { 
-          name: "Industrial IoT", 
-          issuer: "NPTEL", 
-          year: "2024", 
-          featured: false,
-          link: "https://drive.google.com/file/d/1your-iiot-id/view?usp=sharing"
-        }
-      ]
+      role: "Full-Stack Project Lead — Smart Incident Tracker",
+      company: "National Engineering College",
+      period: "2024 — 2025",
+      badge: "CAMPUS PRODUCTION LEAD",
+      link: "https://smart-incident-tracker.vercel.app/",
+      description: "Spearheaded the technical architecture, development, and deployment of a real-time Incident Management platform with interactive service topologies and automated escalations.",
+      highlights: [
+        "Implemented interactive system dependency graphs using React Flow to trace multi-service cascading failures.",
+        "Integrated Socket.io bi-directional messaging for instant SLA breach alerts and live team notification feeds.",
+        "Deployed platform on Vercel with continuous integration testing and optimized rendering performance."
+      ],
+      skills: ["React Flow", "Socket.io", "Express.js", "MongoDB", "Tailwind CSS", "Vercel"]
     },
     {
-      category: "Databases & Programming",
-      icon: <Database size={20} className="text-blue-400" />,
-      items: [
-        { name: "MongoDB Certification", issuer: "MongoDB", year: "2024", featured: true },
-        { 
-          name: "The Joy of Computing using Python", 
-          issuer: "NPTEL", 
-          year: "2023", 
-          featured: false,
-          link: "https://drive.google.com/file/d/1your-joy-of-computing-id/view?usp=sharing"
-        },
-        { name: "Troubleshooting", issuer: "Cisco Networking Academy", year: "2024", featured: false }
-      ]
+      role: "Technical Committee Member",
+      company: "Institution of Engineers (IE) Club • NEC",
+      period: "2023 — PRESENT",
+      badge: "CAMPUS LEADERSHIP",
+      link: null,
+      description: "Active contributor to technical events, hackathons, and coding workshops at National Engineering College.",
+      highlights: [
+        "Participated in weekly algorithmic problem-solving sessions and distributed system architecture reviews.",
+        "Mentored junior engineering students in full-stack web fundamentals and Git version control workflows.",
+        "Organized campus tech symposiums focusing on modern web stacks and emerging AI technologies."
+      ],
+      skills: ["System Design", "Peer Mentorship", "Git Workflows", "Algorithmic Analysis"]
     }
   ];
 
   return (
-    <section id="experience" className="py-24 px-6 lg:px-12 relative">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+    <section 
+      id="experience" 
+      className="relative py-16 sm:py-20 bg-[#101525] text-[#F4F1EA] overflow-hidden border-t border-[rgba(255,255,255,0.12)] select-none"
+    >
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
         
-        {/* Education Timeline */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
+        {/* Section Counter Tag */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          className="flex items-center gap-3 mb-4"
         >
-          <div className="flex items-center gap-4 mb-12">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
-              <BookOpen size={24} />
-            </div>
-            <h2 className="text-3xl font-bold">Education</h2>
+          <span className="w-8 h-[2px] bg-[#FF634E]"></span>
+          <span className="text-xs font-mono tracking-widest text-[#FF634E] uppercase font-bold">
+            05 / CAREER TRACK &amp; ROLES
+          </span>
+        </motion.div>
+
+        {/* Section Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-12 sm:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
+          <div>
+            <h3 className="text-4xl sm:text-6xl font-serif font-black uppercase tracking-tight text-[#F4F1EA]">
+              PROFESSIONAL <span className="text-[#FF634E]">EXPERIENCE</span>
+            </h3>
+            <p className="mt-2 text-[#A8B0BF] text-sm sm:text-base max-w-xl font-normal">
+              Industry exposure spanning Infosys Springboard, Gradious Machine Learning, international freelance delivery, and campus production leadership.
+            </p>
           </div>
 
-          <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
-            {education.map((item, idx) => (
-              <div key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-background bg-surface text-primary shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-                  <div className="w-2 h-2 rounded-full bg-primary"></div>
-                </div>
-                <motion.div 
-                  initial={{ opacity: 0, x: idx % 2 === 0 ? 30 : -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.2, type: "spring", stiffness: 50 }}
-                  className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 md:p-8 rounded-2xl border border-white/5 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 group-hover:shadow-xl group-hover:shadow-primary/10"
-                >
-                  <span className="text-secondary font-mono text-sm block mb-2">{item.period}</span>
-                  <h3 className="font-bold text-xl md:text-2xl mb-1 text-white">{item.degree}</h3>
-                  <p className="text-muted text-sm mb-5">{item.institution}</p>
-                  <div className="inline-block px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg">
-                    <span className="text-sm font-bold text-primary tracking-wide">{item.score}</span>
-                  </div>
-                </motion.div>
-              </div>
-            ))}
+          <div className="text-xs font-mono text-[#F4F1EA] flex items-center gap-2 bg-[#1C2639]/80 border border-[rgba(255,255,255,0.12)] px-3.5 py-1.5 self-start md:self-auto rounded-full">
+            <Briefcase className="w-3.5 h-3.5 text-[#FF634E]" />
+            <span>5 VERIFIED ROLES &amp; INITIATIVES</span>
           </div>
         </motion.div>
 
-        {/* Certifications & Achievements */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-12">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary border border-secondary/20">
-                <Award size={24} />
-              </div>
-              <h2 className="text-3xl font-bold text-white">Certifications</h2>
-            </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full">
-              <CheckCircle size={16} className="text-green-400" />
-              <span className="text-xs font-bold text-green-400 uppercase tracking-widest">Verified</span>
-            </div>
-          </div>
+        {/* Vertical Timeline Layout */}
+        <div className="relative border-l-2 border-[rgba(255,255,255,0.12)] ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-10">
+          {experiences.map((exp, idx) => (
+            <motion.div
+              key={exp.role}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1, duration: 0.6 }}
+              className="relative group"
+            >
+              {/* Timeline Bullet Node */}
+              <div className="absolute -left-[31px] sm:-left-[47px] top-6 w-4 h-4 rounded-full bg-[#101525] border-2 border-[#FF634E] group-hover:bg-[#FF634E] transition-colors shadow-[0_0_8px_rgba(255,101,74,0.6)]" />
 
-          <div className="space-y-6">
-            {certificationGroups.map((group, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.15 }}
-                className="glass-card rounded-2xl p-6 border border-white/5 hover:border-white/20 transition-colors shadow-lg"
-              >
-                <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/5">
-                  <div className="p-2.5 rounded-lg bg-surface border border-white/10">
-                    {group.icon}
-                  </div>
-                  <h3 className="text-xl font-bold text-white">{group.category}</h3>
-                </div>
+              {/* Experience Card */}
+              <div className="p-8 sm:p-9 rounded-2xl bg-[#1C2639]/75 border border-[rgba(255,255,255,0.12)] hover:border-[#FF634E] hover:bg-[#1C2639]/90 transition-all duration-300 relative overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.4)]">
                 
-                <div className="grid gap-3">
-                  {group.items.map((cert, i) => (
-                    <div 
-                      key={i} 
-                      className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl transition-all duration-300 ${
-                        cert.featured 
-                        ? 'bg-primary/5 border border-primary/20 hover:border-primary/40 hover:bg-primary/10 shadow-[0_0_15px_rgba(139,92,246,0.05)]' 
-                        : 'hover:bg-white/5 border border-transparent'
-                      }`}
-                    >
-                      <div className="flex flex-col mb-2 sm:mb-0">
-                        <span className="font-semibold text-white/95 text-lg">{cert.name}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm text-muted">{cert.issuer}</span>
-                          {cert.link && (
-                            <>
-                              <span className="text-muted/40 text-xs">•</span>
-                              <a 
-                                href={cert.link} 
-                                target="_blank" 
-                                rel="noreferrer" 
-                                className="inline-flex items-center gap-1 text-xs text-primary hover:text-white transition-colors hover:underline group/link"
-                              >
-                                View Certificate <ExternalLink size={12} className="inline group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-                              </a>
-                            </>
-                          )}
-                        </div>
-                      </div>
-                      <span className="inline-flex self-start sm:self-auto text-xs font-mono px-2.5 py-1 bg-surface rounded-md text-muted border border-white/10">
-                        {cert.year}
-                      </span>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  
+                  {/* Left Meta Column */}
+                  <div className="lg:col-span-4 space-y-2">
+                    <span className="text-[10px] font-mono tracking-widest px-3 py-1 rounded-full bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#FF634E] uppercase font-bold inline-block">
+                      {exp.badge}
+                    </span>
+                    <h4 className="text-xl sm:text-2xl font-serif font-bold uppercase tracking-tight text-[#F4F1EA] group-hover:text-[#FF634E] transition-colors">
+                      {exp.role}
+                    </h4>
+                    <div className="flex items-center gap-2 text-sm text-[#A8B0BF] font-medium">
+                      <span>{exp.company}</span>
+                      {exp.link && (
+                        <a 
+                          href={exp.link} 
+                          target="_blank" 
+                          rel="noreferrer" 
+                          className="text-[#F4F1EA] hover:text-[#FF634E] transition-colors inline-flex items-center gap-0.5"
+                          title="View Verified Link"
+                        >
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
-                  ))}
+                    <span className="text-xs font-mono text-[#FF634E] font-bold block pt-1">
+                      {exp.period}
+                    </span>
+                  </div>
+
+                  {/* Right Description & Responsibilities */}
+                  <div className="lg:col-span-8 space-y-4">
+                    <p className="text-sm text-[#F4F1EA] font-normal leading-relaxed">
+                      {exp.description}
+                    </p>
+
+                    <div className="space-y-2 pt-2 border-t border-[rgba(255,255,255,0.10)]">
+                      {exp.highlights.map((item, hIdx) => (
+                        <div key={hIdx} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#FF634E] shrink-0 mt-0.5" />
+                          <span className="text-xs sm:text-sm text-[#A8B0BF] font-normal">
+                            {item}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 pt-3">
+                      {exp.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="text-xs font-mono px-2.5 py-1 rounded bg-[#101525] border border-[rgba(255,255,255,0.10)] text-[#F4F1EA] group-hover:border-[#FF634E]/40 transition-colors"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
       </div>
     </section>
