@@ -157,35 +157,35 @@ const Hero = () => {
               Building <span className="text-[#FF634E] font-semibold">scalable full-stack applications</span> and <span className="text-[#FF9A80] font-semibold">intelligent AI-powered solutions</span>. Passionate about developing <span className="text-[#F4F1EA] font-semibold">modern web applications</span>, <span className="text-[#FF634E] font-semibold">machine learning systems</span>, <span className="text-[#FF9A80] font-semibold">computer vision solutions</span> and <span className="text-[#F4F1EA] font-semibold">reliable software architectures</span>.
             </p>
 
-            {/* CTA Buttons with Glossy Reflection & Soft Glow Shadows */}
+            {/* CTA Buttons with 3D Glossy Surfaces & Specular Reflections */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              {/* 1. CONTACT ME - Glossy Electric Coral Gradient CTA */}
+              {/* 1. CONTACT ME - Glossy 3D Electric Coral Gradient CTA */}
               <a
                 href="#contact"
-                className="gloss-button px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FF634E] via-[#FF755E] to-[#FF523B] text-[#101525] text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_0_25px_rgba(255,99,78,0.45),0_10px_25px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.45)] hover:shadow-[0_0_38px_rgba(255,99,78,0.7),0_15px_30px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.65)] hover:-translate-y-0.5 flex items-center gap-2 shrink-0 cursor-pointer"
+                className="gloss-button btn-3d-primary px-6 py-3.5 rounded-xl text-[#101525] text-xs font-mono font-bold tracking-wider uppercase flex items-center gap-2 shrink-0 cursor-pointer"
                 data-cursor="pointer"
               >
                 <Mail className="w-4 h-4 text-[#101525]" />
                 <span>CONTACT ME</span>
               </a>
 
-              {/* 2. VIEW PROJECTS - Smoked Glass Secondary with Inset Bevel */}
+              {/* 2. VIEW PROJECTS - Smoked Glass 3D Secondary with Inset Bevel */}
               <a
                 href="#projects"
-                className="gloss-button px-6 py-3.5 rounded-xl bg-gradient-to-br from-[#1A233A]/75 to-[#101525]/85 backdrop-blur-md border border-[rgba(255,99,78,0.25)] hover:border-[#FF634E] text-[#F4F1EA] hover:text-[#FF9A80] text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_8px_20px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.14)] hover:shadow-[0_0_22px_rgba(255,99,78,0.35),inset_0_1px_1px_rgba(255,255,255,0.28)] hover:-translate-y-0.5 flex items-center gap-2 shrink-0 cursor-pointer"
+                className="gloss-button btn-3d-secondary px-6 py-3.5 rounded-xl text-[#F4F1EA] hover:text-[#FF9A80] text-xs font-mono font-bold tracking-wider uppercase flex items-center gap-2 shrink-0 cursor-pointer"
                 data-cursor="pointer"
               >
                 <span>VIEW PROJECTS</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#FF634E]" />
               </a>
 
-              {/* 3. RESUME - Outlined Glass Secondary */}
+              {/* 3. RESUME - Outlined 3D Glass Secondary */}
               <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="gloss-button px-6 py-3.5 rounded-xl bg-gradient-to-br from-[#1A233A]/55 to-[#101525]/65 backdrop-blur-md border border-[rgba(255,255,255,0.14)] hover:border-[#FF634E] text-[#F4F1EA] hover:text-[#FF9A80] text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 shadow-[0_8px_20px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.10)] hover:shadow-[0_0_22px_rgba(255,99,78,0.35)] hover:-translate-y-0.5 flex items-center gap-2 shrink-0 cursor-pointer"
+                className="gloss-button btn-3d-secondary px-6 py-3.5 rounded-xl text-[#F4F1EA] hover:text-[#FF9A80] text-xs font-mono font-bold tracking-wider uppercase flex items-center gap-2 shrink-0 cursor-pointer"
                 data-cursor="pointer"
               >
                 <FileText className="w-4 h-4 text-[#FF9A80]" />

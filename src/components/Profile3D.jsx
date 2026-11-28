@@ -18,13 +18,13 @@ const Profile3D = () => {
   const springX = useSpring(mouseX, springConfig);
   const springY = useSpring(mouseY, springConfig);
 
-  // 3D Rotations for portrait tilt (perspective 1200px)
-  const rotateY = useTransform(springX, [-1, 1], [-8.5, 8.5]);
-  const rotateX = useTransform(springY, [-1, 1], [7.0, -7.0]);
+  // 3D Rotations for portrait tilt (cinema-grade perspective 1400px)
+  const rotateY = useTransform(springX, [-1, 1], [-9.0, 9.0]);
+  const rotateX = useTransform(springY, [-1, 1], [7.5, -7.5]);
 
   // Subtle X/Y translation for realistic parallax depth
-  const translateX = useTransform(springX, [-1, 1], [-10, 10]);
-  const translateY = useTransform(springY, [-1, 1], [-7, 7]);
+  const translateX = useTransform(springX, [-1, 1], [-12, 12]);
+  const translateY = useTransform(springY, [-1, 1], [-8, 8]);
 
   useEffect(() => {
     const touchQuery = window.matchMedia('(pointer: coarse)');
@@ -73,7 +73,7 @@ const Profile3D = () => {
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         className="relative flex items-center justify-center select-none w-full max-w-[480px] sm:max-w-[540px] md:max-w-[580px] lg:max-w-[620px] h-[480px] sm:h-[540px] md:h-[600px] lg:h-[650px]"
-        style={{ perspective: '1200px' }}
+        style={{ perspective: '1400px' }}
       >
         {/* Interactive 3D Motion Canvas */}
         <motion.div
@@ -100,35 +100,23 @@ const Profile3D = () => {
           }}
           className="relative w-full h-full flex items-center justify-center group"
         >
-          {/* Layer 1: Ambient Smoked Midnight Glass Backplate with Luminous Specular Bevel */}
-          <div 
-            className="absolute inset-8 sm:inset-10 rounded-3xl border border-[rgba(255,99,78,0.26)] bg-gradient-to-br from-[#1A233A]/65 via-[#101525]/75 to-[#161F33]/65 backdrop-blur-2xl pointer-events-none -z-20 transition-all duration-500 group-hover:border-[#FF634E]/65 shadow-[0_30px_60px_rgba(0,0,0,0.75),0_0_35px_rgba(255,99,78,0.15),inset_0_1px_1px_rgba(255,255,255,0.20)]"
-            style={{ transform: 'translateZ(-45px)' }}
-          >
-            {/* Corner Decorative Precision Marks in Electric Coral with Glowing Bloom */}
-            <div className="absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#FF634E] shadow-[0_0_8px_#FF634E]" />
-            <div className="absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#FF634E] shadow-[0_0_8px_#FF634E]" />
-            <div className="absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#FF634E] shadow-[0_0_8px_#FF634E]" />
-            <div className="absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#FF634E] shadow-[0_0_8px_#FF634E]" />
-          </div>
-
-          {/* Layer 2: Concentric Orbital Rings, Luminous Halo, Platform & Light Particles */}
+          {/* Layer 1: Concentric 3D Orbital Rings, Luminous Spotlight, 3D Platform & Particles */}
           <OrbitalRings springX={springX} springY={springY} />
 
-          {/* Layer 3: Desktop Floating Identity Cards */}
+          {/* Layer 2: Desktop Floating Glass Information Panels with Multi-Depth Tilt */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none">
             <FloatingIdentityCards springX={springX} springY={springY} layoutMode="desktop" />
           </div>
 
-          {/* Layer 4: Transparent Full-Body Thematic Portrait (Orange Dress / Coral & Navy) */}
+          {/* Layer 3: Genuinely Transparent Full-Body Thematic Portrait (No Rectangular Background) */}
           <div 
-            className="relative w-full h-full max-h-[92%] flex items-center justify-center pointer-events-auto z-10"
+            className="relative w-full h-full max-h-[92%] flex items-center justify-center pointer-events-auto z-10 bg-transparent"
             style={{
-              transform: 'translateZ(45px)',
+              transform: 'translateZ(48px)',
               transformStyle: 'preserve-3d'
             }}
           >
-            <picture className="w-full h-full flex items-center justify-center">
+            <picture className="w-full h-full flex items-center justify-center bg-transparent">
               <source srcSet="/profile-thematic.webp" type="image/webp" />
               <img
                 src="/profile-thematic.png"
@@ -136,18 +124,18 @@ const Profile3D = () => {
                   e.currentTarget.src = '/profile-transparent-full.png';
                 }}
                 alt="Maha Manisha M - Thematic Portrait"
-                className="w-full h-full object-contain filter transition-all duration-500 ease-out"
+                className="w-full h-full object-contain filter transition-all duration-500 ease-out bg-transparent"
                 style={{
                   maxHeight: '100%',
                   filter: isHovered
                     ? `
-                      drop-shadow(0 25px 45px rgba(0, 0, 0, 0.80))
-                      drop-shadow(0 0 40px rgba(255, 99, 78, 0.45))
-                      drop-shadow(0 0 16px rgba(255, 154, 128, 0.35))
+                      drop-shadow(0 20px 35px rgba(0, 0, 0, 0.65))
+                      drop-shadow(0 0 38px rgba(255, 99, 78, 0.45))
+                      drop-shadow(0 0 15px rgba(255, 154, 128, 0.35))
                     `
                     : `
-                      drop-shadow(0 18px 32px rgba(0, 0, 0, 0.60))
-                      drop-shadow(0 0 25px rgba(255, 99, 78, 0.28))
+                      drop-shadow(0 14px 25px rgba(0, 0, 0, 0.45))
+                      drop-shadow(0 0 24px rgba(255, 99, 78, 0.28))
                     `,
                 }}
               />
