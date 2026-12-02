@@ -1,204 +1,209 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Briefcase, ArrowUpRight, CheckCircle2, Calendar } from 'lucide-react';
+
+// Minimal geometric organization emblems matching the dark navy & coral-red editorial palette
+const OrgLogo = ({ type }) => {
+  const monograms = {
+    infosys: { label: 'IS', accent: '#FF634E' },
+    freelancer: { label: 'FL', accent: '#FF9A80' }
+  };
+
+  const badge = monograms[type] || { label: 'EX', accent: '#FF634E' };
+
+  return (
+    <span
+      className="font-mono text-xs font-extrabold tracking-tight"
+      style={{ color: badge.accent }}
+    >
+      {badge.label}
+    </span>
+  );
+};
 
 const Experience = () => {
   const experiences = [
     {
-      role: "Software Engineering Intern — Enterprise Systems",
-      company: "Infosys Springboard",
-      period: "2026",
-      badge: "ENTERPRISE INTERNSHIP",
-      link: "https://github.com/MahaManisha/Government-Subsidy-Grant-Disbursement-Tracking-System.git",
-      description: "Engineered an enterprise-grade Government Subsidy & Grant Disbursement Tracking System with Spring Boot 3, Java 21, PostgreSQL, and Spring Security. Implemented multi-tier role routing, automated eligibility calculations, and anti-fraud disbursement controls.",
+      id: 'infosys',
+      organization: 'Infosys Springboard',
+      logoType: 'infosys',
+      role: 'Software Engineering Intern',
+      period: '2026',
+      type: 'Enterprise Internship',
+      link: 'https://github.com/MahaManisha/Government-Subsidy-Grant-Disbursement-Tracking-System.git',
+      linkLabel: 'View Project',
       highlights: [
-        "Designed secure RESTful services in Spring Boot with Spring Security JWT authentication and role-based access control.",
-        "Implemented PostgreSQL relational persistence with Spring Data JPA and Hibernate transaction management.",
-        "Prevented double-payment vulnerabilities with automated grant status verification and audit logging pipelines."
+        'Developed a Government Subsidy & Grant Tracking System using Spring Boot, Java and PostgreSQL.',
+        'Implemented role-based authentication, eligibility workflows and application tracking.',
+        'Worked on backend APIs, database integration and full-stack development.'
       ],
-      skills: ["Spring Boot", "Java 21", "PostgreSQL", "Spring Security", "JWT", "REST APIs", "Hibernate"]
+      skills: ['Java', 'Spring Boot', 'PostgreSQL', 'React.js', 'Spring Security', 'JWT']
     },
     {
-      role: "Machine Learning Project Trainee",
-      company: "Gradious",
-      period: "2024 — 2025",
-      badge: "ML & DATA SCIENCE",
-      link: "https://github.com/MahaManisha",
-      description: "Implemented unsupervised cohort segmentation algorithms on a 3,000-record student performance dataset using Scikit-Learn, evaluating cluster validity and extracting actionable academic insights.",
+      id: 'freelancer',
+      organization: 'Freelancer',
+      logoType: 'freelancer',
+      role: 'Freelance Full Stack Developer',
+      period: '2024 – Present',
+      type: 'Freelance Development',
+      link: 'https://www.fiverr.com/s/P2KwBXA',
+      linkLabel: 'View Profile',
       highlights: [
-        "Implemented K-Means clustering with StandardScaler preprocessing, outlier handling, and missing-value imputation.",
-        "Evaluated optimal cluster counts using the Elbow Method (inertia minimization) and Silhouette Analysis.",
-        "Generated multi-dimensional cluster distributions and visual scatter plots with Matplotlib and Seaborn."
+        'Developing responsive web applications and full-stack solutions for client requirements.',
+        'Working with React.js, Node.js, Express.js, MongoDB and MySQL.',
+        'Managing project development, implementation and delivery.'
       ],
-      skills: ["Python", "Scikit-Learn", "K-Means", "Pandas", "NumPy", "Data Preprocessing", "Matplotlib"]
-    },
-    {
-      role: "Freelance Full Stack Developer",
-      company: "Fiverr / Global Clients",
-      period: "2024 — PRESENT",
-      badge: "CLIENT DELIVERABLES",
-      link: "https://www.fiverr.com/s/P2KwBXA",
-      description: "Architecting and delivering full-stack web applications, RESTful APIs, and custom frontend systems for international clients. Focusing on clean code, responsive UX, and rapid turnaround.",
-      highlights: [
-        "Delivered responsive web interfaces using React, Tailwind CSS, and Node.js backend services.",
-        "Engineered database schemas in MongoDB and MySQL with secure user authentication and API test coverage.",
-        "Maintained 100% on-time milestone delivery with clear client communication and documented codebases."
-      ],
-      skills: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "REST APIs"]
-    },
-    {
-      role: "Full-Stack Project Lead — Smart Incident Tracker",
-      company: "National Engineering College",
-      period: "2024 — 2025",
-      badge: "CAMPUS PRODUCTION LEAD",
-      link: "https://smart-incident-tracker.vercel.app/",
-      description: "Spearheaded the technical architecture, development, and deployment of a real-time Incident Management platform with interactive service topologies and automated escalations.",
-      highlights: [
-        "Implemented interactive system dependency graphs using React Flow to trace multi-service cascading failures.",
-        "Integrated Socket.io bi-directional messaging for instant SLA breach alerts and live team notification feeds.",
-        "Deployed platform on Vercel with continuous integration testing and optimized rendering performance."
-      ],
-      skills: ["React Flow", "Socket.io", "Express.js", "MongoDB", "Tailwind CSS", "Vercel"]
-    },
-    {
-      role: "Technical Committee Member",
-      company: "Institution of Engineers (IE) Club • NEC",
-      period: "2023 — PRESENT",
-      badge: "CAMPUS LEADERSHIP",
-      link: null,
-      description: "Active contributor to technical events, hackathons, and coding workshops at National Engineering College.",
-      highlights: [
-        "Participated in weekly algorithmic problem-solving sessions and distributed system architecture reviews.",
-        "Mentored junior engineering students in full-stack web fundamentals and Git version control workflows.",
-        "Organized campus tech symposiums focusing on modern web stacks and emerging AI technologies."
-      ],
-      skills: ["System Design", "Peer Mentorship", "Git Workflows", "Algorithmic Analysis"]
+      skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'MySQL']
     }
   ];
 
   return (
-    <section 
-      id="experience" 
-      className="relative py-16 sm:py-20 bg-[#101525] text-[#F4F1EA] overflow-hidden border-t border-[rgba(255,255,255,0.12)] select-none"
+    <section
+      id="experience"
+      className="relative py-20 sm:py-24 bg-[#101525] text-[#F4F1EA] overflow-hidden border-t border-[rgba(255,255,255,0.10)] select-none"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
-        
-        {/* Section Counter Tag */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+      {/* Subtle Ambient Radial Light */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/3 -right-32 w-[500px] h-[500px] rounded-full blur-[180px] pointer-events-none opacity-15"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255, 99, 78, 0.25) 0%, transparent 72%)'
+        }}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8">
+        {/* Section Eyebrow */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex items-center gap-3 mb-4"
         >
-          <span className="w-8 h-[2px] bg-[#FF634E]"></span>
-          <span className="text-xs font-mono tracking-widest text-[#FF634E] uppercase font-bold">
-            05 / CAREER TRACK &amp; ROLES
+          <span className="w-8 h-[1.5px] bg-[#FF634E]" />
+          <span className="text-xs font-mono tracking-[0.2em] text-[#FF634E] uppercase font-bold">
+            05 / PROFESSIONAL EXPERIENCE
           </span>
         </motion.div>
 
-        {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+        {/* Section Heading & Subtitle */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-12 sm:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
           <div>
-            <h3 className="text-4xl sm:text-6xl font-serif font-black uppercase tracking-tight text-[#F4F1EA]">
-              PROFESSIONAL <span className="text-[#FF634E]">EXPERIENCE</span>
+            <h3 className="text-3xl sm:text-5xl font-serif font-black uppercase tracking-tight text-[#F4F1EA] leading-[1.08]">
+              WHERE LEARNING MEETS{' '}
+              <span className="text-[#FF634E]">ENGINEERING</span>
             </h3>
-            <p className="mt-2 text-[#A8B0BF] text-sm sm:text-base max-w-xl font-normal">
-              Industry exposure spanning Infosys Springboard, Gradious Machine Learning, international freelance delivery, and campus production leadership.
+            <p className="mt-3 text-[#A8B0BF] text-sm sm:text-base max-w-2xl font-sans leading-relaxed">
+              Building real-world solutions through internships, projects and continuous learning.
             </p>
           </div>
 
-          <div className="text-xs font-mono text-[#F4F1EA] flex items-center gap-2 bg-[#1C2639]/80 border border-[rgba(255,255,255,0.12)] px-3.5 py-1.5 self-start md:self-auto rounded-full">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#F4F1EA] bg-[#141B2D]/90 border border-[rgba(255,255,255,0.12)] px-4 py-2 self-start md:self-auto rounded-full shrink-0">
             <Briefcase className="w-3.5 h-3.5 text-[#FF634E]" />
-            <span>5 VERIFIED ROLES &amp; INITIATIVES</span>
+            <span>2 PROFESSIONAL EXPERIENCES</span>
           </div>
         </motion.div>
 
-        {/* Vertical Timeline Layout */}
-        <div className="relative border-l-2 border-[rgba(255,255,255,0.12)] ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-10">
+        {/* Vertical Experience Timeline */}
+        <div className="relative pl-7 sm:pl-11 space-y-7">
+          {/* Continuous Vertical Connecting Line */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[9px] sm:left-[15px] top-4 bottom-4 w-[1.5px] bg-gradient-to-b from-[#FF634E]/60 via-[rgba(255,255,255,0.14)] to-transparent"
+          />
+
           {experiences.map((exp, idx) => (
-            <motion.div
-              key={exp.role}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.6 }}
+            <motion.article
+              key={exp.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: idx * 0.08, duration: 0.5 }}
               className="relative group"
             >
-              {/* Timeline Bullet Node */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-6 w-4 h-4 rounded-full bg-[#101525] border-2 border-[#FF634E] group-hover:bg-[#FF634E] transition-colors shadow-[0_0_8px_rgba(255,101,74,0.6)]" />
+              {/* Timeline Node Indicator */}
+              <div className="absolute -left-[25px] sm:-left-[35px] top-7 w-3.5 h-3.5 rounded-full bg-[#101525] border-2 border-[#FF634E] group-hover:bg-[#FF634E] group-hover:scale-110 transition-all duration-300 shadow-[0_0_10px_rgba(255,99,78,0.45)]" />
 
-              {/* Experience Card */}
-              <div className="p-8 sm:p-9 rounded-2xl bg-[#1C2639]/75 border border-[rgba(255,255,255,0.12)] hover:border-[#FF634E] hover:bg-[#1C2639]/90 transition-all duration-300 relative overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.4)]">
+              {/* Editorial Experience Card */}
+              <div className="p-6 sm:p-8 rounded-2xl bg-[#141B2D]/80 backdrop-blur-xl border border-[rgba(255,255,255,0.10)] hover:border-[#FF634E]/55 transition-all duration-300 shadow-[0_14px_35px_rgba(0,0,0,0.35)] hover:-translate-y-1">
                 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                  
-                  {/* Left Meta Column */}
-                  <div className="lg:col-span-4 space-y-2">
-                    <span className="text-[10px] font-mono tracking-widest px-3 py-1 rounded-full bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#FF634E] uppercase font-bold inline-block">
-                      {exp.badge}
-                    </span>
-                    <h4 className="text-xl sm:text-2xl font-serif font-bold uppercase tracking-tight text-[#F4F1EA] group-hover:text-[#FF634E] transition-colors">
-                      {exp.role}
-                    </h4>
-                    <div className="flex items-center gap-2 text-sm text-[#A8B0BF] font-medium">
-                      <span>{exp.company}</span>
-                      {exp.link && (
-                        <a 
-                          href={exp.link} 
-                          target="_blank" 
-                          rel="noreferrer" 
-                          className="text-[#F4F1EA] hover:text-[#FF634E] transition-colors inline-flex items-center gap-0.5"
-                          title="View Verified Link"
-                        >
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-                    </div>
-                    <span className="text-xs font-mono text-[#FF634E] font-bold block pt-1">
-                      {exp.period}
-                    </span>
-                  </div>
-
-                  {/* Right Description & Responsibilities */}
-                  <div className="lg:col-span-8 space-y-4">
-                    <p className="text-sm text-[#F4F1EA] font-normal leading-relaxed">
-                      {exp.description}
-                    </p>
-
-                    <div className="space-y-2 pt-2 border-t border-[rgba(255,255,255,0.10)]">
-                      {exp.highlights.map((item, hIdx) => (
-                        <div key={hIdx} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-[#FF634E] shrink-0 mt-0.5" />
-                          <span className="text-xs sm:text-sm text-[#A8B0BF] font-normal">
-                            {item}
-                          </span>
-                        </div>
-                      ))}
+                {/* Top Meta Bar: Logo + Organization + Duration + Link */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[rgba(255,255,255,0.08)]">
+                  <div className="flex items-start sm:items-center gap-3.5">
+                    {/* Organization Logo Badge */}
+                    <div className="w-11 h-11 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.14)] group-hover:border-[#FF634E]/45 flex items-center justify-center shrink-0 shadow-inner transition-colors">
+                      <OrgLogo type={exp.logoType} />
                     </div>
 
-                    <div className="flex flex-wrap gap-2 pt-3">
-                      {exp.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="text-xs font-mono px-2.5 py-1 rounded bg-[#101525] border border-[rgba(255,255,255,0.10)] text-[#F4F1EA] group-hover:border-[#FF634E]/40 transition-colors"
-                        >
-                          {skill}
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-sans font-semibold text-[#F4F1EA]">
+                          {exp.organization}
                         </span>
-                      ))}
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FF634E]/12 border border-[#FF634E]/25 text-[#FF9A80] uppercase tracking-wider">
+                          {exp.type}
+                        </span>
+                      </div>
+                      <h4 className="text-lg sm:text-xl font-serif font-bold text-[#F4F1EA] group-hover:text-[#FF634E] transition-colors mt-0.5">
+                        {exp.role}
+                      </h4>
                     </div>
                   </div>
 
+                  {/* Right: Duration & Work Link */}
+                  <div className="flex flex-wrap items-center gap-3 sm:justify-end shrink-0">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#A8B0BF] bg-[#101525]/80 border border-[rgba(255,255,255,0.08)] px-3 py-1 rounded-lg">
+                      <Calendar className="w-3.5 h-3.5 text-[#FF634E]" />
+                      <span>{exp.period}</span>
+                    </span>
+
+                    {exp.link && (
+                      <a
+                        href={exp.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-[#FF634E] hover:text-[#FF9A80] px-3 py-1 rounded-lg bg-[#FF634E]/10 hover:bg-[#FF634E]/20 border border-[#FF634E]/30 transition-colors"
+                        data-cursor="link"
+                      >
+                        <span>{exp.linkLabel}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
+
+                {/* Concise Responsibility & Achievement Points */}
+                <div className="pt-5 space-y-2.5">
+                  {exp.highlights.map((item, hIdx) => (
+                    <div key={hIdx} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#FF634E] shrink-0 mt-0.5" />
+                      <p className="text-xs sm:text-sm font-sans text-[#A8B0BF] leading-relaxed group-hover:text-[#F4F1EA]/90 transition-colors">
+                        {item}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Technologies Used */}
+                <div className="flex flex-wrap gap-1.5 pt-5 mt-5 border-t border-[rgba(255,255,255,0.07)]">
+                  {exp.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#101525] border border-[rgba(255,255,255,0.09)] text-[#F4F1EA]/90 group-hover:border-[#FF634E]/35 transition-colors"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
-
       </div>
     </section>
   );

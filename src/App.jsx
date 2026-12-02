@@ -1,11 +1,9 @@
-import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Architecture from './components/Architecture';
 import Projects from './components/Projects';
-import Manifesto from './components/Manifesto';
 import Experience from './components/Experience';
 import Education from './components/Education';
 import Certifications from './components/Certifications';
@@ -52,7 +50,6 @@ function App() {
             direction="left" 
           />
 
-          <Manifesto />
           <Experience />
           <Education />
           <Certifications />

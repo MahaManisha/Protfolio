@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowUpRight, 
   ExternalLink, 
-  Sparkles, 
   Layers, 
   Cpu, 
   Brain, 
@@ -12,8 +11,7 @@ import {
   GraduationCap, 
   Receipt,
   CheckCircle2, 
-  X,
-  Code2
+  X
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
@@ -28,6 +26,7 @@ const projectsData = [
     types: ["all", "fullstack"],
     specialLabel: "PRODUCTION FLAGSHIP",
     badgeType: "flagship",
+    image: "/images/projects/smart-incident-tracker.jpg",
     icon: <Layers className="w-5 h-5 text-[#FF5A45]" />,
     description: "A real-time Incident Management Platform designed with interactive service dependency topology maps using React Flow, live SLA countdown tracking, automated multi-tier escalation workflows, and instant Socket.io alerts to minimize MTTR.",
     detailedDescription: "Designed for high-reliability operational resilience, Smart Incident Tracker addresses critical cascading microservice outages by combining interactive React Flow topology maps with bi-directional WebSocket alerting. Operators can visually trace upstream/downstream service health, monitor countdown timers before SLA breaches, and trigger automated multi-tier escalation protocols to on-call engineering teams.",
@@ -50,6 +49,7 @@ const projectsData = [
     types: ["all", "ai"],
     specialLabel: "EDGE AI & COMPUTER VISION",
     badgeType: "ai",
+    image: "/images/projects/drivewise-ai-safety-monitor.jpg",
     icon: <Cpu className="w-5 h-5 text-[#FF5A45]" />,
     description: "Real-time edge driver safety monitor detecting dangerous driver fatigue, eye closure, and distraction using Python, OpenCV facial landmarks (EAR calculations), YOLOv8 object detection, and state-aware voice alerts.",
     detailedDescription: "DriveWise AI Safety Monitor is an edge-first computer vision and audio safety platform. It continuously processes video streams to compute Eye Aspect Ratio (EAR) across consecutive frames to detect micro-sleeps, uses 3D head pose estimation (solvePnP) for driver inattention tracking, runs DeepFace for facial fatigue classification, and executes a lightweight YOLOv8 model to detect cellphone usage while driving, reinforced by a React + Vite live telemetry dashboard.",
@@ -73,6 +73,7 @@ const projectsData = [
     types: ["all", "ai"],
     specialLabel: "VISION ANALYTICS & MONITORING",
     badgeType: "ai",
+    image: "/images/projects/student-drowsiness-detection.jpg",
     icon: <Brain className="w-5 h-5 text-[#FF5A45]" />,
     description: "Computer vision monitoring system engineered for academic lecture halls to detect student fatigue, micro-sleep patterns, and head nodding using MediaPipe Face Mesh and real-time audio-visual alerts.",
     detailedDescription: "Built specifically for academic and lecture hall environments, this system processes video streams in real time using MediaPipe Face Mesh (extracting 468 3D facial landmarks). It computes the Eye Aspect Ratio (EAR) over consecutive frame windows to detect prolonged eye closure and micro-sleep intervals, providing educators with real-time feedback on student engagement and attentiveness.",
@@ -95,6 +96,7 @@ const projectsData = [
     types: ["all", "fullstack"],
     specialLabel: "INFOSYS SPRINGBOARD INTERNSHIP",
     badgeType: "infosys",
+    image: "/images/projects/government-subsidy-tracking.jpg",
     icon: <ShieldCheck className="w-5 h-5 text-[#FF5A45]" />,
     description: "An enterprise-grade subsidy tracking portal engineered with Spring Boot, Java, PostgreSQL, and Spring Security. Features automated eligibility scoring, multi-stage approval workflows, and double-payment prevention.",
     detailedDescription: "Developed as part of the Infosys Springboard Internship program, this platform provides an auditable, transparent digital infrastructure for government subsidy distribution. Built with Spring Boot 3 and Java 21, it implements JWT authentication, Spring Data JPA with Hibernate, and role-based access control for Citizens, Verification Officers, and Finance Administrators, backed by immutable audit logging and anti-fraud double-payment prevention algorithms.",
@@ -119,6 +121,7 @@ const projectsData = [
     types: ["all", "mobile"],
     specialLabel: "CROSS-PLATFORM MOBILE",
     badgeType: "mobile",
+    image: "/images/projects/gamified-habit-tracker.jpg",
     icon: <Smartphone className="w-5 h-5 text-[#FF5A45]" />,
     description: "A cross-platform mobile application built to foster daily discipline through gamification mechanics including dynamic streak meters, achievement badge rewards, and level progression backed by Firebase Firestore.",
     detailedDescription: "Gamified Habit Tracker (Habit Quest) combines behavioral psychology with mobile game mechanics. Developed using Flutter and Dart, the app motivates users to build consistent daily routines through real-time streak calculations, dynamic level XP progression, and unlockable achievement badges. All user data synchronizes seamlessly across devices using Firebase Authentication and Cloud Firestore.",
@@ -141,6 +144,7 @@ const projectsData = [
     types: ["all", "fullstack"],
     specialLabel: "COMMUNITY IMPACT & GUIDANCE",
     badgeType: "guidance",
+    image: "/images/projects/uyarvu-payanam-guidance.jpg",
     icon: <GraduationCap className="w-5 h-5 text-[#FF5A45]" />,
     description: "A comprehensive data-driven career guidance platform designed for Tamil Nadu students (Classes 5–12), featuring milestone roadmaps, dynamic college discovery, scholarship alerts, and TNEA cutoff analytics.",
     detailedDescription: "Uyaruvu Payanam ('Ascending Journey') is a data-driven educational guidance platform created to bridge the critical information gap for students across Tamil Nadu (Classes 5–12). It provides structured milestone guidance for 4 critical transitions (After 5th, 8th, 10th, and 12th standards), a verified directory of Tamil Nadu colleges with course mapping, real-time government and private scholarship matching, and TNEA cutoff analysis for engineering admissions.",
@@ -164,6 +168,7 @@ const projectsData = [
     types: ["all", "fullstack", "ai"],
     specialLabel: "FINTECH & MACHINE LEARNING",
     badgeType: "fintech",
+    image: "/images/projects/ai-reimbursements-system.jpg",
     icon: <Receipt className="w-5 h-5 text-[#FF5A45]" />,
     description: "An AI-powered reimbursement management platform that uses Random Forest to predict claim risks and Google Gemini to analyze expenses, identify missing documents, and assist finance teams in reviewing claims.",
     detailedDescription: "Developed between November 3–17, 2026, the AI-Enhanced Reimbursements Management System delivers end-to-end automation for corporate expense verification. Engineered with a responsive frontend and robust Flask REST backend connected to MongoDB Atlas, it incorporates a trained Random Forest model (Scikit-learn) for proactive claim fraud and risk prediction, integrates the Google Gemini API for automated expense categorization and missing document auditing, and enforces stateless JWT authentication across multi-tier administrative approval workflows.",
@@ -443,31 +448,30 @@ const Projects = () => {
                 {/* Soft ambient coral light source behind card on hover */}
                 <div className="absolute -inset-1 rounded-3xl bg-radial from-[#FF5A45]/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none -z-10" />
 
-                {/* Graphic Visual Header Container */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#101525]/80 border-b border-[rgba(255,255,255,0.10)] flex items-center justify-center p-5">
-                  <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141B2D] via-transparent to-transparent opacity-95 z-10 pointer-events-none" />
+                {/* Project Visual Preview Container */}
+                <div 
+                  onClick={() => setSelectedProject(project)}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#101525] border-b border-[rgba(255,255,255,0.10)] cursor-pointer"
+                >
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
 
-                  {/* 3D Floating Icon Display & Watermark Index */}
-                  <div className="relative z-0 flex flex-col items-center justify-center text-center opacity-35 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 pointer-events-none">
-                    <span className="font-serif text-6xl font-black text-[#F4F1EA]/[0.08] tracking-tighter select-none">
-                      {project.id}
-                    </span>
-                    <div className="flex items-center gap-2 mt-[-15px] text-[11px] font-mono text-[#F4F1EA]">
-                      <div className="p-2 rounded-xl bg-[#1C2639]/90 border border-[rgba(255,255,255,0.15)] shadow-[0_0_15px_rgba(255,90,69,0.25)]">
-                        {project.icon}
-                      </div>
-                    </div>
-                  </div>
+                  {/* Subtle Dark Vignette & Bottom Gradient Blend */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141B2D] via-[#141B2D]/20 to-[#101525]/45 opacity-85 group-hover:opacity-70 transition-opacity duration-500 z-10 pointer-events-none" />
 
                   {/* Top Corner Metadata Chips */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-20">
-                    <span className="font-mono text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full bg-[#1C2639]/90 border border-[rgba(255,255,255,0.15)] text-[#F4F1EA] group-hover:border-[#FF5A45]/50 transition-colors backdrop-blur-md">
-                      0{project.id}
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-20 pointer-events-none">
+                    <span className="font-mono text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full bg-[#101525]/85 border border-[rgba(255,255,255,0.18)] text-[#F4F1EA] group-hover:border-[#FF5A45]/60 transition-colors backdrop-blur-md shadow-sm">
+                      {project.id}
                     </span>
                     
                     {/* Special Label Badge */}
-                    <span className="text-[9px] font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF5A45]/15 text-[#FF5A45] border border-[#FF5A45]/35 uppercase truncate max-w-[170px] backdrop-blur-md">
+                    <span className="text-[9px] font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#101525]/85 text-[#FF5A45] border border-[#FF5A45]/45 uppercase truncate max-w-[180px] backdrop-blur-md shadow-sm">
                       {project.specialLabel}
                     </span>
                   </div>
@@ -475,8 +479,11 @@ const Projects = () => {
                   {/* Interactive Quick View Trigger Pill */}
                   <button
                     type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5A45] text-[#101525] text-[10px] font-serif font-bold tracking-widest uppercase shadow-[0_0_12px_rgba(255,90,69,0.5)] cursor-pointer hover:bg-[#FF8268]"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedProject(project);
+                    }}
+                    className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5A45] text-[#101525] text-[10px] font-serif font-bold tracking-widest uppercase shadow-[0_0_14px_rgba(255,90,69,0.55)] cursor-pointer hover:bg-[#FF8268]"
                   >
                     <span>VIEW DETAILS</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

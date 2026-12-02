@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 import OrbitalRings from './OrbitalRings';
 import FloatingIdentityCards from './FloatingIdentityCards';
@@ -6,7 +6,9 @@ import FloatingIdentityCards from './FloatingIdentityCards';
 const Profile3D = () => {
   const containerRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+  );
   const shouldReduceMotion = useReducedMotion();
 
   // Normalized cursor coordinates (-1 to 1)
@@ -28,8 +30,6 @@ const Profile3D = () => {
 
   useEffect(() => {
     const touchQuery = window.matchMedia('(pointer: coarse)');
-    setIsTouchDevice(touchQuery.matches);
-
     const handleTouch = (e) => setIsTouchDevice(e.matches);
     touchQuery.addEventListener('change', handleTouch);
 
@@ -104,42 +104,40 @@ const Profile3D = () => {
           <OrbitalRings springX={springX} springY={springY} />
 
           {/* Layer 2: Desktop Floating Glass Information Panels with Multi-Depth Tilt */}
-          <div className="hidden lg:block absolute inset-0 pointer-events-none">
-            <FloatingIdentityCards springX={springX} springY={springY} layoutMode="desktop" />
-          </div>
-
-          {/* Layer 3: Genuinely Transparent Full-Body Thematic Portrait (No Rectangular Background) */}
-          <div 
-            className="relative w-full h-full max-h-[92%] flex items-center justify-center pointer-events-auto z-10 bg-transparent"
+          <div
+            className="hidden lg:block absolute inset-0 pointer-events-none z-30"
             style={{
-              transform: 'translateZ(48px)',
+              transform: 'translateZ(65px)',
               transformStyle: 'preserve-3d'
             }}
           >
-            <picture className="w-full h-full flex items-center justify-center bg-transparent">
-              <source srcSet="/profile-thematic.webp" type="image/webp" />
-              <img
-                src="/profile-thematic.png"
-                onError={(e) => {
-                  e.currentTarget.src = '/profile-transparent-full.png';
-                }}
-                alt="Maha Manisha M - Thematic Portrait"
-                className="w-full h-full object-contain filter transition-all duration-500 ease-out bg-transparent"
-                style={{
-                  maxHeight: '100%',
-                  filter: isHovered
-                    ? `
-                      drop-shadow(0 20px 35px rgba(0, 0, 0, 0.65))
-                      drop-shadow(0 0 38px rgba(255, 99, 78, 0.45))
-                      drop-shadow(0 0 15px rgba(255, 154, 128, 0.35))
-                    `
-                    : `
-                      drop-shadow(0 14px 25px rgba(0, 0, 0, 0.45))
-                      drop-shadow(0 0 24px rgba(255, 99, 78, 0.28))
-                    `,
-                }}
-              />
-            </picture>
+            <FloatingIdentityCards springX={springX} springY={springY} layoutMode="desktop" />
+          </div>
+
+          {/* Layer 3: Exact High-Clarity Studio Portrait (Seamless Edge Feathering, Native Sharpness) */}
+          <div 
+            className="relative w-full h-full max-h-[94%] flex items-center justify-center pointer-events-auto z-10 bg-transparent"
+            style={{
+              transform: 'translateZ(15px)',
+              transformStyle: 'preserve-3d'
+            }}
+          >
+            <img
+              src="/hero-portrait-hd.jpg"
+              alt="Maha Manisha M - Studio Portrait"
+              decoding="async"
+              fetchPriority="high"
+              className="h-full w-auto max-w-full object-contain select-none transition-transform duration-500 ease-out"
+              style={{
+                maxHeight: '100%',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 5%, #000 97%, transparent 100%)',
+                WebkitMaskComposite: 'source-in',
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 5%, #000 97%, transparent 100%)',
+                maskComposite: 'intersect'
+              }}
+            />
           </div>
 
         </motion.div>

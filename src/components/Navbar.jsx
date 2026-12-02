@@ -35,7 +35,7 @@ const Navbar = () => {
   const navLinks = [
     { name: 'About', href: '#about', id: 'about' },
     { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Architecture', href: '#architecture', id: 'architecture' },
+    { name: 'My Journey', href: '#architecture', id: 'architecture' },
     { name: 'Projects', href: '#projects', id: 'projects' },
     { name: 'Experience', href: '#experience', id: 'experience' },
     { name: 'Certificates', href: '#certifications', id: 'certifications' },
@@ -75,14 +75,14 @@ const Navbar = () => {
         </div>
 
         {/* CENTER: DESKTOP NAVIGATION LINKS WITH LUMINOUS UNDERLINE */}
-        <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-8 col-span-6">
+        <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 col-span-6">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`relative text-xs font-mono tracking-widest uppercase transition-colors duration-200 py-1.5 ${
+                className={`relative whitespace-nowrap text-xs font-mono tracking-widest uppercase transition-colors duration-200 py-1.5 ${
                   isActive 
                     ? 'text-[#F4F1EA] font-bold' 
                     : 'text-[#A8B0BF] hover:text-[#FF9A80]'

@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion, useTransform, useMotionValue } from 'framer-motion';
 import { GraduationCap, Layers, Terminal, Award } from 'lucide-react';
 
@@ -81,13 +80,12 @@ const FloatingCard = ({ card, activeX, activeY }) => {
         delay: card.delay,
         ease: "easeInOut"
       }}
-      className={`absolute ${card.positionDesktop} pointer-events-auto z-20`}
+      className={`absolute ${card.positionDesktop} pointer-events-auto z-30`}
       style={{
         x: shiftX,
         y: shiftY,
         rotateX: tiltX,
         rotateY: tiltY,
-        transform: `translateZ(${card.depth}px)`,
         transformStyle: 'preserve-3d'
       }}
     >
