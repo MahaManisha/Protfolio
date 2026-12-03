@@ -16,7 +16,7 @@ function App() {
   const marqueeText = "FULL STACK DEVELOPMENT ✦ ARTIFICIAL INTELLIGENCE ✦ MACHINE LEARNING ✦ SOFTWARE ENGINEERING ✦ COMPUTER VISION ✦ INNOVATION ✦";
 
   return (
-    <div className="bg-[#141B2D] text-[#F4F1EA] min-h-screen relative overflow-x-hidden selection:bg-[#FF634E] selection:text-[#141B2D]">
+    <div className="bg-[#080808] text-[#F5F1F2] min-h-screen relative overflow-x-hidden selection:bg-[#70243F] selection:text-[#F5F1F2]">
       {/* Interactive Custom Cursor */}
       <CustomCursor />
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const ParticleBackground = () => {
   const canvasRef = useRef(null);
@@ -23,27 +23,27 @@ const ParticleBackground = () => {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Cinematic coral & dark-navy constellation dust particles
-    const particleCount = Math.min(36, Math.floor(width / 36));
+    // Subtle dusty rose, wine, and champagne constellation dust particles
+    const particleCount = Math.min(34, Math.floor(width / 38));
     const particles = [];
     const colors = [
-      '#FF634E', // Electric coral
-      '#FF9A80', // Coral highlight
-      '#F4F1EA', // Pearl white
-      '#A8B0BF', // Muted text
-      '#2C3A54', // Dark navy blue
+      '#70243F', // Primary Burgundy
+      '#8F3555', // Wine Accent
+      '#B76E79', // Dusty Rose
+      '#E8DCE0', // Champagne White
+      '#381322', // Deep Burgundy
     ];
 
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        radius: Math.random() * 2 + 1,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        radius: Math.random() * 1.8 + 0.9,
         color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: Math.random() * 0.45 + 0.15,
-        pulseSpeed: 0.015 + Math.random() * 0.015,
+        alpha: Math.random() * 0.4 + 0.14,
+        pulseSpeed: 0.014 + Math.random() * 0.014,
         pulseVal: Math.random() * Math.PI,
       });
     }
@@ -51,7 +51,6 @@ const ParticleBackground = () => {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle volumetric constellation lines
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -62,15 +61,14 @@ const ParticleBackground = () => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            const lineAlpha = (1 - dist / 115) * 0.10;
-            ctx.strokeStyle = `rgba(255, 99, 78, ${lineAlpha})`;
-            ctx.lineWidth = 0.75;
+            const lineAlpha = (1 - dist / 115) * 0.12;
+            ctx.strokeStyle = `rgba(143, 53, 85, ${lineAlpha})`;
+            ctx.lineWidth = 0.7;
             ctx.stroke();
           }
         }
       }
 
-      // Draw particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.pulseVal += p.pulseSpeed;
@@ -110,7 +108,7 @@ const ParticleBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 pointer-events-none z-0 opacity-60"
+      className="absolute inset-0 pointer-events-none z-0 opacity-55"
     />
   );
 };

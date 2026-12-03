@@ -3,42 +3,49 @@
 @tailwind utilities;
 
 :root {
-  --midnight-navy: #101525;
-  --deep-ink: #141B2D;
-  --electric-coral: #FF634E;
-  --warm-highlight: #FF9A80;
-  --pearl-white: #F4F1EA;
+  --obsidian-black: #080808;
+  --obsidian-plum: #110D10;
+  --card-surface: #171217;
+  --elevated-surface: #21151B;
+  --deep-burgundy: #381322;
+  --primary-burgundy: #70243F;
+  --wine-accent: #8F3555;
+  --dusty-rose: #B76E79;
+  --champagne-white: #E8DCE0;
+  --main-text: #F5F1F2;
+  --secondary-text: #A99DA2;
+  --border-plum: #392630;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #141B2D;
-    color: #F4F1EA;
+    background-color: #080808;
+    color: #F5F1F2;
   }
   body {
-    background-color: #141B2D;
-    color: #F4F1EA;
-    font-family: 'Inter', sans-serif;
+    background-color: #080808;
+    color: #F5F1F2;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
     overflow-x: hidden;
   }
   ::selection {
-    background-color: #FF634E;
-    color: #101525;
+    background-color: #70243F;
+    color: #F5F1F2;
   }
-  /* Ultra-refined Smoked Midnight & Electric Coral Scrollbar */
+  /* Obsidian Black & Deep Burgundy Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #101525;
+    background: #080808;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 99, 78, 0.45);
+    background: rgba(112, 36, 63, 0.65);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #FF634E;
+    background: #8F3555;
   }
 }
 
@@ -46,53 +53,52 @@
   .bg-grid-pattern {
     background-size: 44px 44px;
     background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      linear-gradient(to right, rgba(232, 220, 224, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(232, 220, 224, 0.028) 1px, transparent 1px);
   }
 
-  /* Ultra-Premium 3D Translucent Smoked Glass */
+  /* Luxury 3D Obsidian & Burgundy Smoked Glass */
   .translucent-3d-glass {
     background: linear-gradient(
       135deg, 
-      rgba(28, 38, 57, 0.48) 0%, 
-      rgba(16, 21, 37, 0.68) 50%, 
-      rgba(22, 31, 51, 0.42) 100%
+      rgba(33, 21, 27, 0.56) 0%, 
+      rgba(17, 13, 16, 0.82) 50%, 
+      rgba(23, 18, 23, 0.72) 100%
     );
-    backdrop-filter: blur(24px) saturate(175%);
-    -webkit-backdrop-filter: blur(24px) saturate(175%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: 1px solid #392630;
     box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.32),
-      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.45),
-      0 20px 45px -12px rgba(0, 0, 0, 0.75),
-      0 0 25px rgba(255, 90, 69, 0.06);
+      inset 0 1px 1px 0 rgba(232, 220, 224, 0.14),
+      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.60),
+      0 20px 45px -12px rgba(0, 0, 0, 0.85),
+      0 0 28px rgba(56, 19, 34, 0.16);
   }
 
   .translucent-3d-glass:hover {
-    border-color: rgba(255, 90, 69, 0.65);
+    border-color: rgba(143, 53, 85, 0.75);
     box-shadow: 
-      inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.48),
-      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.50),
-      0 30px 60px -15px rgba(0, 0, 0, 0.85),
-      0 0 35px rgba(255, 90, 69, 0.22);
+      inset 0 1px 1.5px 0 rgba(232, 220, 224, 0.24),
+      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.65),
+      0 28px 60px -15px rgba(0, 0, 0, 0.92),
+      0 0 36px rgba(112, 36, 63, 0.28);
   }
 
-  /* Ultra-Premium Smoked Glass with Inner Specular Highlights */
   .smoked-glass {
     background: linear-gradient(
       135deg, 
-      rgba(26, 35, 58, 0.72) 0%, 
-      rgba(16, 21, 37, 0.78) 50%, 
-      rgba(22, 31, 51, 0.65) 100%
+      rgba(33, 21, 27, 0.78) 0%, 
+      rgba(17, 13, 16, 0.88) 50%, 
+      rgba(23, 18, 23, 0.80) 100%
     );
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid rgba(255, 99, 78, 0.24);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid #392630;
     box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 -1px 1px 0 rgba(0, 0, 0, 0.35),
-      0 16px 36px -12px rgba(0, 0, 0, 0.75),
-      0 0 15px rgba(255, 99, 78, 0.08);
+      inset 0 1px 1px 0 rgba(232, 220, 224, 0.12),
+      inset 0 -1px 1px 0 rgba(0, 0, 0, 0.45),
+      0 16px 36px -12px rgba(0, 0, 0, 0.85),
+      0 0 18px rgba(56, 19, 34, 0.18);
   }
 
   .smoked-glass-hover {
@@ -100,37 +106,37 @@
   }
 
   .smoked-glass-hover:hover {
-    border-color: rgba(255, 99, 78, 0.55);
+    border-color: rgba(183, 110, 121, 0.55);
     box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.30),
-      0 24px 48px -12px rgba(0, 0, 0, 0.85),
-      0 0 28px rgba(255, 99, 78, 0.28);
+      inset 0 1px 1px 0 rgba(232, 220, 224, 0.22),
+      0 24px 48px -12px rgba(0, 0, 0, 0.90),
+      0 0 28px rgba(112, 36, 63, 0.30);
     transform: translateY(-2px);
   }
 
   .glass-surface {
-    background: rgba(26, 35, 58, 0.45);
+    background: rgba(23, 18, 23, 0.65);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    border: 1px solid #392630;
+    box-shadow: inset 0 1px 1px rgba(232, 220, 224, 0.08);
   }
 
   .glass-card {
     background: linear-gradient(
       140deg,
-      rgba(26, 35, 58, 0.75) 0%,
-      rgba(16, 21, 37, 0.82) 100%
+      rgba(33, 21, 27, 0.78) 0%,
+      rgba(17, 13, 16, 0.88) 100%
     );
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 99, 78, 0.22);
+    border: 1px solid #392630;
     box-shadow: 
-      inset 0 1px 1px rgba(255, 255, 255, 0.14),
-      0 18px 40px rgba(0, 0, 0, 0.65);
+      inset 0 1px 1px rgba(232, 220, 224, 0.10),
+      0 18px 40px rgba(0, 0, 0, 0.75);
   }
 
-  /* Moving Gentle Specular Light Sweep for Glass Cards */
+  /* Gentle Specular Light Sweep for Glass Cards */
   .gloss-reflection {
     position: relative;
     overflow: hidden;
@@ -146,17 +152,17 @@
     background: linear-gradient(
       105deg,
       transparent 20%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0.24) 50%,
-      rgba(255, 255, 255, 0.05) 55%,
+      rgba(232, 220, 224, 0.03) 45%,
+      rgba(232, 220, 224, 0.12) 50%,
+      rgba(232, 220, 224, 0.03) 55%,
       transparent 80%
     );
     pointer-events: none;
     transform: skewX(-20deg);
-    animation: glossSweep 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation: glossSweep 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
-  /* Moving Subtle Coral & Pearl Light Reflection for 3D Glass Cards */
+  /* Moving Subtle Dusty Rose & Burgundy Reflection */
   .gloss-coral-reflection {
     position: relative;
     overflow: hidden;
@@ -172,59 +178,60 @@
     background: linear-gradient(
       105deg,
       transparent 15%,
-      rgba(255, 99, 78, 0.05) 35%,
-      rgba(255, 255, 255, 0.22) 50%,
-      rgba(255, 154, 128, 0.08) 60%,
+      rgba(112, 36, 63, 0.08) 35%,
+      rgba(232, 220, 224, 0.11) 50%,
+      rgba(183, 110, 121, 0.09) 60%,
       transparent 85%
     );
     pointer-events: none;
     transform: skewX(-20deg);
-    animation: glossSweep 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation: glossSweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
 
-  /* Ultra-Premium 3D Glossy Buttons */
+  /* Luxury Burgundy & Obsidian 3D Buttons */
   .btn-3d-primary {
-    background: linear-gradient(135deg, #FF634E 0%, #FF7862 50%, #FF5038 100%);
+    background: linear-gradient(135deg, #70243F 0%, #8F3555 50%, #381322 100%);
+    border: 1px solid rgba(183, 110, 121, 0.40);
     box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.50),
-      inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.35),
-      0 10px 25px -5px rgba(255, 99, 78, 0.45),
-      0 12px 30px -4px rgba(0, 0, 0, 0.60);
+      inset 0 1px 1px 0 rgba(232, 220, 224, 0.28),
+      inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.45),
+      0 10px 26px -5px rgba(112, 36, 63, 0.50),
+      0 12px 30px -4px rgba(0, 0, 0, 0.75);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .btn-3d-primary:hover {
     transform: translateY(-2px);
+    background: linear-gradient(135deg, #8F3555 0%, #70243F 60%, #381322 100%);
+    border-color: rgba(183, 110, 121, 0.65);
     box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.70),
-      inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.40),
-      0 16px 35px -5px rgba(255, 99, 78, 0.65),
-      0 18px 40px -4px rgba(0, 0, 0, 0.75),
-      0 0 25px rgba(255, 99, 78, 0.40);
+      inset 0 1px 1px 0 rgba(232, 220, 224, 0.42),
+      inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.50),
+      0 16px 35px -5px rgba(143, 53, 85, 0.55),
+      0 18px 40px -4px rgba(0, 0, 0, 0.85);
   }
 
   .btn-3d-secondary {
-    background: linear-gradient(135deg, rgba(26, 35, 58, 0.85) 0%, rgba(16, 21, 37, 0.90) 100%);
+    background: linear-gradient(135deg, rgba(33, 21, 27, 0.85) 0%, rgba(17, 13, 16, 0.94) 100%);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 99, 78, 0.28);
+    border: 1px solid #392630;
     box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.20),
-      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.30),
-      0 10px 25px -5px rgba(0, 0, 0, 0.60);
+      inset 0 1px 1px 0 rgba(232, 220, 224, 0.14),
+      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.45),
+      0 10px 25px -5px rgba(0, 0, 0, 0.75);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .btn-3d-secondary:hover {
     transform: translateY(-2px);
-    border-color: #FF634E;
+    border-color: #8F3555;
     box-shadow: 
-      inset 0 1px 1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.35),
-      0 15px 35px -5px rgba(0, 0, 0, 0.75),
-      0 0 25px rgba(255, 99, 78, 0.35);
+      inset 0 1px 1px 0 rgba(232, 220, 224, 0.24),
+      inset 0 -1px 2px 0 rgba(0, 0, 0, 0.50),
+      0 15px 35px -5px rgba(0, 0, 0, 0.85),
+      0 0 24px rgba(112, 36, 63, 0.35);
   }
 
-  /* Automotive-style Coral Button with Moving Highlight */
   .gloss-button {
     position: relative;
     overflow: hidden;
@@ -240,7 +247,7 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(255, 255, 255, 0.35),
+      rgba(232, 220, 224, 0.22),
       transparent
     );
     transform: skewX(-25deg);
@@ -252,14 +259,13 @@
     left: 180%;
   }
 
-  /* Flowing Coral Light Ribbons */
   @keyframes ribbonPulse {
     0%, 100% {
-      opacity: 0.45;
+      opacity: 0.40;
       transform: scale(1) translate(0, 0);
     }
     50% {
-      opacity: 0.85;
+      opacity: 0.78;
       transform: scale(1.03) translate(5px, -8px);
     }
   }
@@ -268,7 +274,6 @@
     animation: ribbonPulse 10s ease-in-out infinite;
   }
 
-  /* Floor Reflection Blur */
   .floor-reflection {
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 80%);
     -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 80%);

@@ -27,7 +27,7 @@ const projectsData = [
     specialLabel: "PRODUCTION FLAGSHIP",
     badgeType: "flagship",
     image: "/images/projects/smart-incident-tracker.jpg",
-    icon: <Layers className="w-5 h-5 text-[#FF5A45]" />,
+    icon: <Layers className="w-5 h-5 text-[#B76E79]" />,
     description: "A real-time Incident Management Platform designed with interactive service dependency topology maps using React Flow, live SLA countdown tracking, automated multi-tier escalation workflows, and instant Socket.io alerts to minimize MTTR.",
     detailedDescription: "Designed for high-reliability operational resilience, Smart Incident Tracker addresses critical cascading microservice outages by combining interactive React Flow topology maps with bi-directional WebSocket alerting. Operators can visually trace upstream/downstream service health, monitor countdown timers before SLA breaches, and trigger automated multi-tier escalation protocols to on-call engineering teams.",
     features: [
@@ -38,9 +38,8 @@ const projectsData = [
       "Incident analytics dashboards with interactive React Flow service dependency topologies."
     ],
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "React Flow", "Tailwind CSS", "REST APIs"],
-    github: "https://github.com/MahaManisha/smart-incident-tracker.git",
-    live: "https://smart-incident-tracker.vercel.app/",
-    hasLive: true
+    githubUrl: "https://github.com/MahaManisha/smart-incident-tracker.git",
+    liveDemoUrl: "https://smart-incident-tracker.vercel.app/"
   },
   {
     id: "02",
@@ -50,7 +49,7 @@ const projectsData = [
     specialLabel: "EDGE AI & COMPUTER VISION",
     badgeType: "ai",
     image: "/images/projects/drivewise-ai-safety-monitor.jpg",
-    icon: <Cpu className="w-5 h-5 text-[#FF5A45]" />,
+    icon: <Cpu className="w-5 h-5 text-[#B76E79]" />,
     description: "Real-time edge driver safety monitor detecting dangerous driver fatigue, eye closure, and distraction using Python, OpenCV facial landmarks (EAR calculations), YOLOv8 object detection, and state-aware voice alerts.",
     detailedDescription: "DriveWise AI Safety Monitor is an edge-first computer vision and audio safety platform. It continuously processes video streams to compute Eye Aspect Ratio (EAR) across consecutive frames to detect micro-sleeps, uses 3D head pose estimation (solvePnP) for driver inattention tracking, runs DeepFace for facial fatigue classification, and executes a lightweight YOLOv8 model to detect cellphone usage while driving, reinforced by a React + Vite live telemetry dashboard.",
     features: [
@@ -62,9 +61,8 @@ const projectsData = [
       "State-aware voice TTS alerting with tiered risk scoring and Vite React telemetry dashboard."
     ],
     tech: ["Python", "OpenCV", "MediaPipe", "YOLOv8", "DeepFace", "NumPy", "Sounddevice", "React.js", "Vite"],
-    github: "https://github.com/MahaManisha/DRIVEWISE-AI-Project.git",
-    live: null,
-    hasLive: false
+    githubUrl: "https://github.com/MahaManisha/DRIVEWISE-AI-Project.git",
+    liveDemoUrl: null
   },
   {
     id: "03",
@@ -74,7 +72,7 @@ const projectsData = [
     specialLabel: "VISION ANALYTICS & MONITORING",
     badgeType: "ai",
     image: "/images/projects/student-drowsiness-detection.jpg",
-    icon: <Brain className="w-5 h-5 text-[#FF5A45]" />,
+    icon: <Brain className="w-5 h-5 text-[#B76E79]" />,
     description: "Computer vision monitoring system engineered for academic lecture halls to detect student fatigue, micro-sleep patterns, and head nodding using MediaPipe Face Mesh and real-time audio-visual alerts.",
     detailedDescription: "Built specifically for academic and lecture hall environments, this system processes video streams in real time using MediaPipe Face Mesh (extracting 468 3D facial landmarks). It computes the Eye Aspect Ratio (EAR) over consecutive frame windows to detect prolonged eye closure and micro-sleep intervals, providing educators with real-time feedback on student engagement and attentiveness.",
     features: [
@@ -85,9 +83,8 @@ const projectsData = [
       "Immediate real-time audio-visual drowsiness alert signals."
     ],
     tech: ["Python", "MediaPipe", "OpenCV", "NumPy", "Face Mesh", "EAR Analysis"],
-    github: "https://github.com/MahaManisha/Student-Drowsiness-Detection-System.git",
-    live: null,
-    hasLive: false
+    githubUrl: "https://github.com/MahaManisha/Student-Drowsiness-Detection-System.git",
+    liveDemoUrl: null
   },
   {
     id: "04",
@@ -97,7 +94,7 @@ const projectsData = [
     specialLabel: "INFOSYS SPRINGBOARD INTERNSHIP",
     badgeType: "infosys",
     image: "/images/projects/government-subsidy-tracking.jpg",
-    icon: <ShieldCheck className="w-5 h-5 text-[#FF5A45]" />,
+    icon: <ShieldCheck className="w-5 h-5 text-[#B76E79]" />,
     description: "An enterprise-grade subsidy tracking portal engineered with Spring Boot, Java, PostgreSQL, and Spring Security. Features automated eligibility scoring, multi-stage approval workflows, and double-payment prevention.",
     detailedDescription: "Developed as part of the Infosys Springboard Internship program, this platform provides an auditable, transparent digital infrastructure for government subsidy distribution. Built with Spring Boot 3 and Java 21, it implements JWT authentication, Spring Data JPA with Hibernate, and role-based access control for Citizens, Verification Officers, and Finance Administrators, backed by immutable audit logging and anti-fraud double-payment prevention algorithms.",
     features: [
@@ -110,9 +107,8 @@ const projectsData = [
       "Double-payment and fraudulent disbursement prevention checks."
     ],
     tech: ["Spring Boot", "Java 21", "PostgreSQL", "React.js", "Spring Security", "JWT", "Spring Data JPA", "Hibernate"],
-    github: "https://github.com/MahaManisha/Government-Subsidy-Grant-Disbursement-Tracking-System.git",
-    live: null,
-    hasLive: false
+    githubUrl: "https://github.com/MahaManisha/Government-Subsidy-Grant-Disbursement-Tracking-System.git",
+    liveDemoUrl: null
   },
   {
     id: "05",
@@ -122,7 +118,7 @@ const projectsData = [
     specialLabel: "CROSS-PLATFORM MOBILE",
     badgeType: "mobile",
     image: "/images/projects/gamified-habit-tracker.jpg",
-    icon: <Smartphone className="w-5 h-5 text-[#FF5A45]" />,
+    icon: <Smartphone className="w-5 h-5 text-[#B76E79]" />,
     description: "A cross-platform mobile application built to foster daily discipline through gamification mechanics including dynamic streak meters, achievement badge rewards, and level progression backed by Firebase Firestore.",
     detailedDescription: "Gamified Habit Tracker (Habit Quest) combines behavioral psychology with mobile game mechanics. Developed using Flutter and Dart, the app motivates users to build consistent daily routines through real-time streak calculations, dynamic level XP progression, and unlockable achievement badges. All user data synchronizes seamlessly across devices using Firebase Authentication and Cloud Firestore.",
     features: [
@@ -133,9 +129,8 @@ const projectsData = [
       "Real-time cloud data synchronization across multiple devices via Cloud Firestore."
     ],
     tech: ["Flutter", "Dart", "Firebase Firestore", "Firebase Authentication", "Cloud Sync", "Mobile UI"],
-    github: "https://github.com/MahaManisha/Habit-Quest.git",
-    live: null,
-    hasLive: false
+    githubUrl: "https://github.com/MahaManisha/Habit-Quest.git",
+    liveDemoUrl: null
   },
   {
     id: "06",
@@ -145,7 +140,7 @@ const projectsData = [
     specialLabel: "COMMUNITY IMPACT & GUIDANCE",
     badgeType: "guidance",
     image: "/images/projects/uyarvu-payanam-guidance.jpg",
-    icon: <GraduationCap className="w-5 h-5 text-[#FF5A45]" />,
+    icon: <GraduationCap className="w-5 h-5 text-[#B76E79]" />,
     description: "A comprehensive data-driven career guidance platform designed for Tamil Nadu students (Classes 5–12), featuring milestone roadmaps, dynamic college discovery, scholarship alerts, and TNEA cutoff analytics.",
     detailedDescription: "Uyaruvu Payanam ('Ascending Journey') is a data-driven educational guidance platform created to bridge the critical information gap for students across Tamil Nadu (Classes 5–12). It provides structured milestone guidance for 4 critical transitions (After 5th, 8th, 10th, and 12th standards), a verified directory of Tamil Nadu colleges with course mapping, real-time government and private scholarship matching, and TNEA cutoff analysis for engineering admissions.",
     features: [
@@ -157,9 +152,8 @@ const projectsData = [
       "Unified Admin Ecosystem for counselors to bulk-import college data and publish verified aid opportunities."
     ],
     tech: ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "REST APIs", "Vite", "Tailwind CSS"],
-    github: "https://github.com/MahaManisha/Uyarvu-Payanam.git",
-    live: null,
-    hasLive: false
+    githubUrl: "https://github.com/MahaManisha/Uyarvu-Payanam.git",
+    liveDemoUrl: null
   },
   {
     id: "07",
@@ -169,7 +163,7 @@ const projectsData = [
     specialLabel: "FINTECH & MACHINE LEARNING",
     badgeType: "fintech",
     image: "/images/projects/ai-reimbursements-system.jpg",
-    icon: <Receipt className="w-5 h-5 text-[#FF5A45]" />,
+    icon: <Receipt className="w-5 h-5 text-[#B76E79]" />,
     description: "An AI-powered reimbursement management platform that uses Random Forest to predict claim risks and Google Gemini to analyze expenses, identify missing documents, and assist finance teams in reviewing claims.",
     detailedDescription: "Developed between November 3–17, 2026, the AI-Enhanced Reimbursements Management System delivers end-to-end automation for corporate expense verification. Engineered with a responsive frontend and robust Flask REST backend connected to MongoDB Atlas, it incorporates a trained Random Forest model (Scikit-learn) for proactive claim fraud and risk prediction, integrates the Google Gemini API for automated expense categorization and missing document auditing, and enforces stateless JWT authentication across multi-tier administrative approval workflows.",
     features: [
@@ -181,9 +175,8 @@ const projectsData = [
       "Production-grade continuous deployment hosted live on Render with automated CI/CD."
     ],
     tech: ["Python", "Flask", "MongoDB", "Random Forest", "Google Gemini API", "Machine Learning", "Scikit-learn", "JWT", "REST APIs", "Chart.js", "JavaScript", "HTML/CSS"],
-    github: "https://github.com/MahaManisha/AI-Enhanced-Reimbursements-Management-System.git",
-    live: "https://ai-reimbursements-frontend.onrender.com/",
-    hasLive: true,
+    githubUrl: "https://github.com/MahaManisha/AI-Enhanced-Reimbursements-Management-System.git",
+    liveDemoUrl: "https://ai-reimbursements-frontend.onrender.com/",
     period: "November 3–17, 2026"
   }
 ];
@@ -200,7 +193,7 @@ const ProjectModal = ({ project, onClose }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md select-none"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 20 }}
@@ -208,66 +201,61 @@ const ProjectModal = ({ project, onClose }) => {
         exit={{ opacity: 0, scale: 0.94, y: 20 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#141B2D]/95 backdrop-blur-2xl border border-[rgba(255,255,255,0.15)] p-6 sm:p-9 shadow-[0_25px_60px_rgba(0,0,0,0.85)] text-[#F4F1EA]"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#171217]/95 backdrop-blur-2xl border border-[#392630] p-6 sm:p-9 shadow-[0_25px_60px_rgba(0,0,0,0.9)] text-[#F5F1F2]"
       >
-        {/* Top Specular Line & Accent */}
-        <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#FF5A45] via-[#FF8268] to-[#FF9A80]" />
+        <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-[#E8DCE0]/25 to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#381322] via-[#70243F] to-[#B76E79]" />
 
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl bg-[#1C2639]/80 hover:bg-[#FF5A45] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] hover:text-[#101525] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-xl bg-[#21151B] hover:bg-[#70243F] border border-[#392630] text-[#E8DCE0] hover:text-[#F5F1F2] transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Modal Header */}
         <div className="pr-10 mb-6">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="text-[10px] font-mono font-bold px-3 py-1 rounded-full bg-[#FF5A45]/15 border border-[#FF5A45]/35 text-[#FF5A45] uppercase tracking-wider">
+            <span className="text-[10px] font-mono font-bold px-3 py-1 rounded-full bg-[#381322] border border-[#70243F] text-[#E8DCE0] uppercase tracking-wider">
               {project.specialLabel}
             </span>
-            <span className="text-xs font-mono text-[#A8B0BF]">
+            <span className="text-xs font-mono text-[#A99DA2]">
               PROJECT {project.id}
             </span>
             {project.period && (
-              <span className="text-[10px] font-mono text-[#A8B0BF] px-2.5 py-0.5 rounded-full bg-[#1C2639] border border-[rgba(255,255,255,0.12)]">
+              <span className="text-[10px] font-mono text-[#B76E79] px-2.5 py-0.5 rounded-full bg-[#110D10] border border-[#392630]">
                 {project.period}
               </span>
             )}
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-serif font-black uppercase tracking-tight text-[#F4F1EA] leading-tight">
+          <h3 className="text-2xl sm:text-3xl font-serif font-extrabold uppercase tracking-tight text-[#F5F1F2] leading-tight">
             {project.title}
           </h3>
 
-          <p className="text-xs sm:text-sm font-mono text-[#FF5A45] mt-1.5 font-semibold">
+          <p className="text-xs sm:text-sm font-mono text-[#B76E79] mt-1.5 font-semibold">
             {project.category}
           </p>
         </div>
 
-        {/* Detailed Description */}
-        <div className="mb-6 p-5 rounded-2xl bg-[#1C2639]/60 border border-[rgba(255,255,255,0.10)]">
-          <p className="text-xs sm:text-sm text-[#A8B0BF] font-normal leading-relaxed">
+        <div className="mb-6 p-5 rounded-2xl bg-[#110D10]/90 border border-[#392630]">
+          <p className="text-xs sm:text-sm text-[#A99DA2] font-normal leading-relaxed">
             {project.detailedDescription}
           </p>
         </div>
 
-        {/* Key Features */}
         <div className="mb-6">
-          <span className="text-[11px] font-mono tracking-widest uppercase text-[#FF5A45] font-bold block mb-3 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#FF5A45]" />
+          <span className="text-[11px] font-mono tracking-widest uppercase text-[#B76E79] font-bold block mb-3 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#8F3555]" />
             <span>KEY ARCHITECTURAL FEATURES</span>
           </span>
 
           <div className="space-y-2.5">
             {project.features.map((feature, idx) => (
               <div key={idx} className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A45] mt-2 shrink-0" />
-                <span className="text-xs sm:text-sm text-[#F4F1EA] font-normal leading-relaxed">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8F3555] mt-2 shrink-0" />
+                <span className="text-xs sm:text-sm text-[#F5F1F2] font-normal leading-relaxed">
                   {feature}
                 </span>
               </div>
@@ -275,16 +263,15 @@ const ProjectModal = ({ project, onClose }) => {
           </div>
         </div>
 
-        {/* Tech Stack Chips */}
-        <div className="mb-8 pt-4 border-t border-[rgba(255,255,255,0.12)]">
-          <span className="text-[10px] font-mono tracking-widest uppercase text-[#A8B0BF] font-semibold block mb-3">
+        <div className="mb-8 pt-4 border-t border-[#392630]">
+          <span className="text-[10px] font-mono tracking-widest uppercase text-[#A99DA2] font-semibold block mb-3">
             VERIFIED TECHNOLOGY STACK
           </span>
           <div className="flex flex-wrap gap-2">
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="px-3 py-1 rounded-lg bg-[#1C2639] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-xs font-mono font-medium"
+                className="px-3 py-1 rounded-lg bg-[#21151B] border border-[#392630] text-[#E8DCE0] text-xs font-mono font-medium"
               >
                 {t}
               </span>
@@ -292,30 +279,30 @@ const ProjectModal = ({ project, onClose }) => {
           </div>
         </div>
 
-        {/* Action Links */}
-        <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[rgba(255,255,255,0.12)]">
-          {project.hasLive && project.live && (
+        <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#392630]">
+          {project.githubUrl && (
             <a
-              href={project.live}
+              href={project.githubUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF5A45] hover:bg-[#FF8268] text-[#101525] font-serif font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(255,90,69,0.4)]"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl bg-[#1A171A] hover:bg-[#221B20] border border-[#D4CED2]/30 hover:border-[#E8DCE0]/55 text-[#F5F1F2] font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_6px_14px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(232,220,224,0.14)] hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.6),0_4px_12px_rgba(112,36,63,0.28)]"
+              data-cursor="link"
             >
-              <span>Live Application</span>
-              <ExternalLink className="w-4 h-4" />
+              <GithubIcon size={15} className="text-[#E8DCE0] shrink-0" />
+              <span>VIEW CODE</span>
             </a>
           )}
 
-          {project.github && (
+          {project.liveDemoUrl && (
             <a
-              href={project.github}
+              href={project.liveDemoUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1C2639] hover:bg-[#1C2639]/80 border border-[rgba(255,255,255,0.15)] text-xs font-mono text-[#F4F1EA] transition-all"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl bg-gradient-to-b from-[#70243F] to-[#4B1629] hover:from-[#7F2948] hover:to-[#581A31] border border-[#B76E79]/45 hover:border-[#E8DCE0]/45 text-[#E8DCE0] hover:text-[#F5F1F2] font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_6px_14px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(232,220,224,0.18)] hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.6),0_4px_14px_rgba(112,36,63,0.34)]"
+              data-cursor="link"
             >
-              <GithubIcon size={16} className="text-[#FF5A45]" />
-              <span>Inspect Source Code</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#FF5A45]" />
+              <span>LIVE DEMO</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
             </a>
           )}
         </div>
@@ -331,7 +318,6 @@ const Projects = () => {
   const [filter, setFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // Exact filter categories: All (7), Full Stack (4), AI / ML (3), Mobile Applications (1)
   const filterTabs = [
     { id: 'all', label: 'All Projects', count: 7 },
     { id: 'fullstack', label: 'Full Stack', count: 4 },
@@ -346,36 +332,34 @@ const Projects = () => {
   return (
     <section 
       id="projects" 
-      className="relative pt-16 sm:pt-20 pb-16 sm:pb-20 bg-[#101525] text-[#F4F1EA] overflow-hidden border-t border-[rgba(255,255,255,0.12)] select-none"
+      className="relative pt-16 sm:pt-20 pb-16 sm:pb-20 bg-[#080808] text-[#F5F1F2] overflow-hidden border-t border-[#392630] select-none"
     >
-      {/* Subtle Cinematic Ambient Radial Glows */}
+      {/* Subtle Ambient Burgundy Radial Glows */}
       <div 
         aria-hidden="true" 
-        className="absolute top-1/4 right-5 w-[550px] h-[550px] rounded-full blur-[180px] pointer-events-none opacity-20"
-        style={{ background: 'radial-gradient(circle, rgba(255, 90, 69, 0.25) 0%, transparent 70%)' }}
+        className="absolute top-1/4 right-5 w-[550px] h-[550px] rounded-full blur-[180px] pointer-events-none opacity-25"
+        style={{ background: 'radial-gradient(circle, rgba(112, 36, 63, 0.28) 0%, transparent 70%)' }}
       />
       <div 
         aria-hidden="true" 
         className="absolute bottom-1/4 left-5 w-[550px] h-[550px] rounded-full blur-[180px] pointer-events-none opacity-20"
-        style={{ background: 'radial-gradient(circle, rgba(255, 154, 128, 0.20) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(183, 110, 121, 0.16) 0%, transparent 70%)' }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
         
-        {/* Section Counter Tag */}
         <motion.div 
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex items-center gap-3 mb-4"
         >
-          <span className="w-8 h-[2px] bg-gradient-to-r from-[#FF5A45] to-[#FF9A80]" />
-          <span className="text-xs font-mono tracking-widest text-[#FF5A45] uppercase font-bold">
+          <span className="w-8 h-[2px] bg-gradient-to-r from-[#70243F] to-[#B76E79]" />
+          <span className="text-xs font-mono tracking-widest text-[#B76E79] uppercase font-bold">
             04 / VERIFIED ENGINEERING DELIVERABLES
           </span>
         </motion.div>
 
-        {/* Section Heading & Archive Link */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -383,10 +367,10 @@ const Projects = () => {
           className="mb-10 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
           <div>
-            <h3 className="text-4xl sm:text-6xl font-serif font-black uppercase tracking-tight text-[#F4F1EA]">
-              FEATURED <span className="bg-gradient-to-r from-[#FF5A45] via-[#FF8268] to-[#FF9A80] bg-clip-text text-transparent">SYSTEMS</span>
+            <h3 className="text-4xl sm:text-6xl font-serif font-extrabold uppercase tracking-tight text-[#F5F1F2]">
+              FEATURED <span className="bg-gradient-to-r from-[#8F3555] via-[#B76E79] to-[#E8DCE0] bg-clip-text text-transparent">SYSTEMS</span>
             </h3>
-            <p className="mt-2 text-[#A8B0BF] text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
+            <p className="mt-2 text-[#A99DA2] text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
               Real-time incident architectures, edge driver vision systems, enterprise spring backends, fintech AI workflows, and community guidance platforms.
             </p>
           </div>
@@ -395,11 +379,11 @@ const Projects = () => {
             href="https://github.com/MahaManisha" 
             target="_blank" 
             rel="noreferrer" 
-            className="flex items-center gap-2 text-xs font-mono text-[#A8B0BF] hover:text-[#FF5A45] transition-colors border-b border-[rgba(255,255,255,0.15)] pb-1 self-start md:self-auto"
+            className="flex items-center gap-2 text-xs font-mono text-[#A99DA2] hover:text-[#B76E79] transition-colors border-b border-[#392630] pb-1 self-start md:self-auto"
             data-cursor="link"
           >
             <span>VIEW FULL GITHUB ARCHIVE</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#FF5A45]" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#B76E79]" />
           </a>
         </motion.div>
 
@@ -413,8 +397,8 @@ const Projects = () => {
               onClick={() => setFilter(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-mono tracking-wider transition-all duration-300 uppercase cursor-pointer ${
                 filter === tab.id
-                  ? 'bg-[#FF5A45] text-[#101525] font-bold shadow-[0_0_18px_rgba(255,90,69,0.40)]'
-                  : 'bg-[#1C2639]/75 text-[#A8B0BF] border border-[rgba(255,255,255,0.12)] hover:bg-[#1C2639] hover:text-[#F4F1EA] hover:border-[rgba(255,255,255,0.25)]'
+                  ? 'bg-[#70243F] text-[#F5F1F2] font-bold border border-[#B76E79]/50 shadow-[0_0_18px_rgba(112,36,63,0.45)]'
+                  : 'bg-[#171217] text-[#A99DA2] border border-[#392630] hover:bg-[#21151B] hover:text-[#E8DCE0] hover:border-[#8F3555]'
               }`}
             >
               <span>{tab.label}</span>
@@ -423,7 +407,7 @@ const Projects = () => {
           ))}
         </div>
 
-        {/* Responsive Projects Grid: 3-col Desktop, 2-col Tablet, 1-col Mobile */}
+        {/* Responsive Projects Grid */}
         <motion.div 
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch"
@@ -437,21 +421,15 @@ const Projects = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="group relative rounded-3xl bg-[#141B2D]/85 backdrop-blur-2xl border border-[rgba(255,255,255,0.12)] hover:border-[#FF5A45]/70 transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_20px_45px_rgba(0,0,0,0.45)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_25px_55px_rgba(255,90,69,0.18)] hover:-translate-y-2 h-full"
+                className="group relative rounded-3xl bg-[#171217]/95 backdrop-blur-2xl border border-[#392630] hover:border-[#8F3555] transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(232,220,224,0.10),0_20px_45px_rgba(0,0,0,0.65)] hover:shadow-[inset_0_1px_1px_rgba(232,220,224,0.18),0_25px_55px_rgba(112,36,63,0.22)] hover:-translate-y-2 h-full"
               >
-                {/* Top Chamfer Specular Highlight */}
-                <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none z-20" />
-
-                {/* Top Coral Accent Line */}
-                <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#FF5A45] via-[#FF8268] to-[#FF9A80] opacity-80 group-hover:opacity-100 transition-opacity z-20 shadow-[0_0_12px_#FF5A45]" />
-
-                {/* Soft ambient coral light source behind card on hover */}
-                <div className="absolute -inset-1 rounded-3xl bg-radial from-[#FF5A45]/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none -z-10" />
+                <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-[#E8DCE0]/22 to-transparent pointer-events-none z-20" />
+                <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#381322] via-[#70243F] to-[#B76E79] opacity-85 group-hover:opacity-100 transition-opacity z-20" />
 
                 {/* Project Visual Preview Container */}
                 <div 
                   onClick={() => setSelectedProject(project)}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#101525] border-b border-[rgba(255,255,255,0.10)] cursor-pointer"
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#110D10] border-b border-[#392630] cursor-pointer"
                 >
                   <img
                     src={project.image}
@@ -461,29 +439,25 @@ const Projects = () => {
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 
-                  {/* Subtle Dark Vignette & Bottom Gradient Blend */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141B2D] via-[#141B2D]/20 to-[#101525]/45 opacity-85 group-hover:opacity-70 transition-opacity duration-500 z-10 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171217] via-[#171217]/20 to-[#080808]/45 opacity-85 group-hover:opacity-70 transition-opacity duration-500 z-10 pointer-events-none" />
 
-                  {/* Top Corner Metadata Chips */}
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-20 pointer-events-none">
-                    <span className="font-mono text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full bg-[#101525]/85 border border-[rgba(255,255,255,0.18)] text-[#F4F1EA] group-hover:border-[#FF5A45]/60 transition-colors backdrop-blur-md shadow-sm">
+                    <span className="font-mono text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full bg-[#080808]/85 border border-[#392630] text-[#E8DCE0] group-hover:border-[#8F3555] transition-colors backdrop-blur-md shadow-sm">
                       {project.id}
                     </span>
                     
-                    {/* Special Label Badge */}
-                    <span className="text-[9px] font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#101525]/85 text-[#FF5A45] border border-[#FF5A45]/45 uppercase truncate max-w-[180px] backdrop-blur-md shadow-sm">
+                    <span className="text-[9px] font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#080808]/85 text-[#B76E79] border border-[#70243F]/60 uppercase truncate max-w-[180px] backdrop-blur-md shadow-sm">
                       {project.specialLabel}
                     </span>
                   </div>
 
-                  {/* Interactive Quick View Trigger Pill */}
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedProject(project);
                     }}
-                    className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5A45] text-[#101525] text-[10px] font-serif font-bold tracking-widest uppercase shadow-[0_0_14px_rgba(255,90,69,0.55)] cursor-pointer hover:bg-[#FF8268]"
+                    className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#70243F] border border-[#B76E79]/50 text-[#F5F1F2] text-[10px] font-serif font-bold tracking-widest uppercase shadow-[0_0_14px_rgba(112,36,63,0.65)] cursor-pointer hover:bg-[#8F3555]"
                   >
                     <span>VIEW DETAILS</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -491,80 +465,73 @@ const Projects = () => {
                 </div>
 
                 {/* Card Body */}
-                <div className="p-6 flex flex-col justify-between flex-grow">
-                  <div>
-                    <span className="text-[10px] font-mono text-[#FF5A45] block mb-1 font-semibold uppercase tracking-wider">
+                <div className="p-6 flex flex-col flex-grow">
+                  <div className="flex-grow">
+                    <span className="text-[10px] font-mono text-[#B76E79] block mb-1 font-semibold uppercase tracking-wider">
                       {project.category}
                     </span>
 
                     <h4 
                       onClick={() => setSelectedProject(project)}
-                      className="text-lg sm:text-xl font-serif font-bold uppercase tracking-tight text-[#F4F1EA] group-hover:text-[#FF8268] transition-colors mb-2.5 line-clamp-2 cursor-pointer"
+                      className="text-lg sm:text-xl font-serif font-bold uppercase tracking-tight text-[#F5F1F2] group-hover:text-[#B76E79] transition-colors mb-2.5 line-clamp-2 cursor-pointer"
                     >
                       {project.title}
                     </h4>
 
-                    <p className="text-xs text-[#A8B0BF] leading-relaxed mb-5 font-normal line-clamp-3">
+                    <p className="text-xs text-[#A99DA2] leading-relaxed mb-5 font-normal line-clamp-3">
                       {project.description}
                     </p>
                   </div>
 
-                  {/* Tech Tags & Bottom Action Links */}
-                  <div className="space-y-4 pt-4 border-t border-[rgba(255,255,255,0.10)]">
-                    <div className="flex flex-wrap gap-1.5">
+                  {/* Tech Tags & Bottom Action Row */}
+                  <div className="mt-auto space-y-4 pt-4 border-t border-[#392630]">
+                    <div className="flex flex-wrap gap-1.5 min-h-[26px] content-start">
                       {project.tech.slice(0, 4).map((t) => (
                         <span
                           key={t}
-                          className="text-[10px] font-mono tracking-wider px-2.5 py-0.5 rounded-md bg-[#101525]/90 border border-[rgba(255,255,255,0.10)] text-[#F4F1EA] group-hover:border-[rgba(255,255,255,0.18)] transition-colors"
+                          className="text-[10px] font-mono tracking-wider px-2.5 py-0.5 rounded-md bg-[#21151B]/90 border border-[#392630] text-[#E8DCE0] group-hover:border-[#8F3555]/50 transition-colors"
                         >
                           {t}
                         </span>
                       ))}
                       {project.tech.length > 4 && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#FF5A45]/10 border border-[#FF5A45]/20 text-[#FF5A45] font-semibold">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#381322]/70 border border-[#70243F]/50 text-[#B76E79] font-semibold">
                           +{project.tech.length - 4}
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between pt-1 text-xs font-mono">
-                      {project.hasLive && project.live ? (
-                        <a
-                          href={project.live}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#FF5A45] hover:bg-[#FF8268] text-[#101525] font-bold text-[11px] tracking-wider transition-colors shadow-[0_0_12px_rgba(255,90,69,0.3)]"
-                          data-cursor="link"
-                        >
-                          <span>LIVE DEMO</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="text-[#A8B0BF] hover:text-[#FF5A45] transition-colors text-[11px] font-mono cursor-pointer font-semibold flex items-center gap-1"
-                        >
-                          <span>EXPLORE SYSTEM</span>
-                          <span className="text-[#FF5A45]">&rarr;</span>
-                        </button>
-                      )}
+                    {(project.githubUrl || project.liveDemoUrl) && (
+                      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 pt-1">
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 min-w-[132px] min-h-[40px] inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#1A171A] hover:bg-[#221B20] border border-[#D4CED2]/30 hover:border-[#E8DCE0]/55 text-[#F5F1F2] font-mono font-bold text-[11px] tracking-[0.11em] uppercase whitespace-nowrap transition-all duration-300 shadow-[0_6px_14px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(232,220,224,0.14)] hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.6),0_4px_12px_rgba(112,36,63,0.28)]"
+                            data-cursor="link"
+                            aria-label={`View ${project.title} source code on GitHub`}
+                          >
+                            <GithubIcon size={14} className="text-[#E8DCE0] shrink-0" />
+                            <span>VIEW CODE</span>
+                          </a>
+                        )}
 
-                      {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center gap-1.5 text-[#A8B0BF] hover:text-[#FF5A45] transition-colors px-2 py-1 rounded-lg hover:bg-[#1C2639]"
-                          data-cursor="link"
-                          title="GitHub Source Code"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5 text-[#FF5A45]" />
-                          <span className="font-semibold">CODE</span>
-                          <ArrowUpRight className="w-3 h-3 text-[#A8B0BF] group-hover:text-[#FF5A45]" />
-                        </a>
-                      )}
-                    </div>
+                        {project.liveDemoUrl && (
+                          <a
+                            href={project.liveDemoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 min-w-[132px] min-h-[40px] inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-b from-[#70243F] to-[#4B1629] hover:from-[#7F2948] hover:to-[#581A31] border border-[#B76E79]/45 hover:border-[#E8DCE0]/45 text-[#E8DCE0] hover:text-[#F5F1F2] font-mono font-bold text-[11px] tracking-[0.11em] uppercase whitespace-nowrap transition-all duration-300 shadow-[0_6px_14px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(232,220,224,0.18)] hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(0,0,0,0.6),0_4px_14px_rgba(112,36,63,0.34)]"
+                            data-cursor="link"
+                            aria-label={`Open ${project.title} live deployment`}
+                          >
+                            <span>LIVE DEMO</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                 </div>

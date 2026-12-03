@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const CustomCursor = () => {
@@ -42,22 +42,22 @@ const CustomCursor = () => {
 
   return (
     <div className="hidden lg:block pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
-      {/* Outer subtle electric coral ring */}
+      {/* Outer subtle wine / dusty rose ring */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full border border-[#FF634E]/50 pointer-events-none"
+        className="fixed top-0 left-0 rounded-full border border-[#8F3555]/60 pointer-events-none"
         animate={{
           x: mousePosition.x - (isExpanded ? 24 : 16),
           y: mousePosition.y - (isExpanded ? 24 : 16),
           width: isExpanded ? 48 : 32,
           height: isExpanded ? 48 : 32,
-          backgroundColor: isExpanded ? 'rgba(255, 99, 78, 0.18)' : 'rgba(28, 38, 57, 0.45)',
-          borderColor: isExpanded ? '#FF634E' : 'rgba(255, 99, 78, 0.55)',
+          backgroundColor: isExpanded ? 'rgba(112, 36, 63, 0.24)' : 'rgba(23, 18, 23, 0.55)',
+          borderColor: isExpanded ? '#B76E79' : 'rgba(143, 53, 85, 0.65)',
         }}
         transition={{ type: 'spring', damping: 28, stiffness: 350, mass: 0.4 }}
       />
-      {/* Center electric coral pinpoint */}
+      {/* Center dusty rose pinpoint */}
       <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#FF634E] shadow-[0_0_8px_rgba(255,101,74,0.7)] pointer-events-none"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#B76E79] shadow-[0_0_8px_rgba(183,110,121,0.75)] pointer-events-none"
         animate={{
           x: mousePosition.x - 3,
           y: mousePosition.y - 3,

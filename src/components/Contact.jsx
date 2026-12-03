@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Send, Check, Copy } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, FiverrIcon } from './Icons';
@@ -29,13 +29,13 @@ const Contact = () => {
   return (
     <section 
       id="contact" 
-      className="relative py-16 sm:py-20 bg-[#141B2D] text-[#F4F1EA] overflow-hidden border-t border-[rgba(255,255,255,0.12)] select-none"
+      className="relative py-16 sm:py-20 bg-[#080808] text-[#F5F1F2] overflow-hidden border-t border-[#392630] select-none"
     >
-      {/* Background Radial Glow */}
+      {/* Background Radial Burgundy Glow */}
       <div 
         aria-hidden="true" 
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[850px] h-[350px] rounded-full blur-[190px] pointer-events-none opacity-20"
-        style={{ background: 'radial-gradient(ellipse, rgba(255, 99, 78, 0.25) 0%, transparent 80%)' }}
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[850px] h-[350px] rounded-full blur-[190px] pointer-events-none opacity-25"
+        style={{ background: 'radial-gradient(ellipse, rgba(112, 36, 63, 0.35) 0%, transparent 80%)' }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
@@ -47,15 +47,15 @@ const Contact = () => {
           viewport={{ once: true }}
           className="flex items-center gap-3 mb-4"
         >
-          <span className="w-8 h-[2px] bg-[#FF634E]"></span>
-          <span className="text-xs font-mono tracking-widest text-[#FF634E] uppercase font-bold">
+          <span className="w-8 h-[2px] bg-[#8F3555]"></span>
+          <span className="text-xs font-mono tracking-widest text-[#B76E79] uppercase font-bold">
             08 / INITIATE CONTACT
           </span>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           
-          {/* Left Column: Huge Headline & Direct Channels */}
+          {/* Left Column */}
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -63,32 +63,32 @@ const Contact = () => {
             className="lg:col-span-6 flex flex-col justify-between space-y-8"
           >
             <div>
-              <h3 className="text-4xl sm:text-6xl md:text-7xl font-serif font-black uppercase tracking-tight text-[#F4F1EA] leading-[1.02]">
+              <h3 className="text-4xl sm:text-6xl md:text-7xl font-serif font-extrabold uppercase tracking-tight text-[#F5F1F2] leading-[1.02]">
                 LET'S BUILD <br />
-                <span className="text-[#FF634E]">
+                <span className="bg-gradient-to-r from-[#8F3555] via-[#B76E79] to-[#E8DCE0] bg-clip-text text-transparent">
                   SOMETHING
                 </span> <br />
                 EXTRAORDINARY.
               </h3>
-              <p className="mt-6 text-base sm:text-lg text-[#A8B0BF] font-normal max-w-md leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-[#A99DA2] font-normal max-w-md leading-relaxed">
                 Have a platform architecture, full-stack application, freelance inquiry, or collaboration idea? Let's turn it into reality.
               </p>
             </div>
 
-            {/* Direct Email Card with Copy Button */}
-            <div className="p-6 rounded-2xl bg-[#1C2639]/75 border border-[rgba(255,255,255,0.12)] hover:border-[#FF634E] transition-colors shadow-[0_15px_35px_rgba(0,0,0,0.35)]">
+            {/* Direct Email Card */}
+            <div className="p-6 rounded-2xl bg-[#171217]/95 border border-[#392630] hover:border-[#8F3555] transition-colors shadow-[0_15px_35px_rgba(0,0,0,0.6)]">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#FF634E]">
-                    <Mail className="w-5 h-5 text-[#FF634E]" />
+                  <div className="p-3 rounded-xl bg-[#080808] border border-[#392630] text-[#B76E79]">
+                    <Mail className="w-5 h-5 text-[#B76E79]" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#A8B0BF] block">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#A99DA2] block">
                       DIRECT INQUIRIES
                     </span>
                     <a 
                       href={`mailto:${email}`}
-                      className="text-sm sm:text-base font-bold text-[#F4F1EA] hover:text-[#FF634E] transition-colors font-mono"
+                      className="text-sm sm:text-base font-bold text-[#F5F1F2] hover:text-[#B76E79] transition-colors font-mono"
                     >
                       {email}
                     </a>
@@ -98,11 +98,11 @@ const Contact = () => {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="p-2.5 rounded-lg bg-[#101525] border border-[rgba(255,255,255,0.12)] hover:border-[#FF634E] text-[#F4F1EA] transition-colors cursor-pointer"
+                  className="p-2.5 rounded-lg bg-[#080808] border border-[#392630] hover:border-[#8F3555] text-[#E8DCE0] transition-colors cursor-pointer"
                   title="Copy email to clipboard"
                   data-cursor="pointer"
                 >
-                  {copied ? <Check className="w-4 h-4 text-[#FF634E]" /> : <Copy className="w-4 h-4 text-[#A8B0BF]" />}
+                  {copied ? <Check className="w-4 h-4 text-[#B76E79]" /> : <Copy className="w-4 h-4 text-[#A99DA2]" />}
                 </button>
               </div>
             </div>
@@ -113,7 +113,7 @@ const Contact = () => {
                 href="https://github.com/MahaManisha"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1C2639]/80 border border-[rgba(255,255,255,0.12)] hover:bg-[#FF634E] hover:text-[#141B2D] text-xs font-mono text-[#F4F1EA] transition-colors shadow-sm"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#171217] border border-[#392630] hover:bg-[#70243F] hover:border-[#B76E79]/50 text-xs font-mono text-[#E8DCE0] hover:text-[#F5F1F2] transition-colors shadow-sm"
                 data-cursor="link"
               >
                 <GithubIcon size={16} />
@@ -124,7 +124,7 @@ const Contact = () => {
                 href="https://www.linkedin.com"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1C2639]/80 border border-[rgba(255,255,255,0.12)] hover:bg-[#FF634E] hover:text-[#141B2D] text-xs font-mono text-[#F4F1EA] transition-colors shadow-sm"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#171217] border border-[#392630] hover:bg-[#70243F] hover:border-[#B76E79]/50 text-xs font-mono text-[#E8DCE0] hover:text-[#F5F1F2] transition-colors shadow-sm"
                 data-cursor="link"
               >
                 <LinkedinIcon size={16} />
@@ -135,7 +135,7 @@ const Contact = () => {
                 href="https://www.fiverr.com/s/P2KwBXA"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1C2639]/80 border border-[rgba(255,255,255,0.12)] hover:bg-[#FF634E] hover:text-[#141B2D] text-xs font-mono text-[#F4F1EA] transition-colors shadow-sm"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#171217] border border-[#392630] hover:bg-[#70243F] hover:border-[#B76E79]/50 text-xs font-mono text-[#E8DCE0] hover:text-[#F5F1F2] transition-colors shadow-sm"
                 data-cursor="link"
               >
                 <FiverrIcon size={16} />
@@ -145,17 +145,17 @@ const Contact = () => {
 
           </motion.div>
 
-          {/* Right Column: Minimalist Editorial Form */}
+          {/* Right Column: Form */}
           <motion.div 
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="lg:col-span-6"
           >
-            <form onSubmit={handleSubmit} className="p-8 sm:p-10 rounded-2xl bg-[#1C2639]/75 border border-[rgba(255,255,255,0.12)] shadow-[0_20px_45px_rgba(0,0,0,0.4)] space-y-6">
+            <form onSubmit={handleSubmit} className="p-8 sm:p-10 rounded-2xl bg-[#171217]/95 border border-[#392630] shadow-[0_20px_45px_rgba(0,0,0,0.65)] space-y-6">
               
               <div>
-                <label className="block text-xs font-mono tracking-wider uppercase text-[#A8B0BF] mb-2 font-semibold">
+                <label className="block text-xs font-mono tracking-wider uppercase text-[#A99DA2] mb-2 font-semibold">
                   YOUR NAME
                 </label>
                 <input
@@ -164,12 +164,12 @@ const Contact = () => {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Elena Rostova"
-                  className="w-full px-4 py-3.5 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-sm font-sans focus:outline-none focus:border-[#FF634E] focus:ring-1 focus:ring-[#FF634E] transition-colors placeholder:text-[#A8B0BF]/60"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#080808] border border-[#392630] text-[#F5F1F2] text-sm font-sans focus:outline-none focus:border-[#8F3555] focus:ring-1 focus:ring-[#8F3555] transition-colors placeholder:text-[#A99DA2]/50"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono tracking-wider uppercase text-[#A8B0BF] mb-2 font-semibold">
+                <label className="block text-xs font-mono tracking-wider uppercase text-[#A99DA2] mb-2 font-semibold">
                   EMAIL ADDRESS
                 </label>
                 <input
@@ -178,12 +178,12 @@ const Contact = () => {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="e.g. elena@studio.com"
-                  className="w-full px-4 py-3.5 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-sm font-sans focus:outline-none focus:border-[#FF634E] focus:ring-1 focus:ring-[#FF634E] transition-colors placeholder:text-[#A8B0BF]/60"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#080808] border border-[#392630] text-[#F5F1F2] text-sm font-sans focus:outline-none focus:border-[#8F3555] focus:ring-1 focus:ring-[#8F3555] transition-colors placeholder:text-[#A99DA2]/50"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono tracking-wider uppercase text-[#A8B0BF] mb-2 font-semibold">
+                <label className="block text-xs font-mono tracking-wider uppercase text-[#A99DA2] mb-2 font-semibold">
                   SUBJECT
                 </label>
                 <input
@@ -191,12 +191,12 @@ const Contact = () => {
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   placeholder="e.g. Full-Stack Architecture / Project Proposal"
-                  className="w-full px-4 py-3.5 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-sm font-sans focus:outline-none focus:border-[#FF634E] focus:ring-1 focus:ring-[#FF634E] transition-colors placeholder:text-[#A8B0BF]/60"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#080808] border border-[#392630] text-[#F5F1F2] text-sm font-sans focus:outline-none focus:border-[#8F3555] focus:ring-1 focus:ring-[#8F3555] transition-colors placeholder:text-[#A99DA2]/50"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono tracking-wider uppercase text-[#A8B0BF] mb-2 font-semibold">
+                <label className="block text-xs font-mono tracking-wider uppercase text-[#A99DA2] mb-2 font-semibold">
                   PROJECT SPECIFICATION OR MESSAGE
                 </label>
                 <textarea
@@ -205,25 +205,25 @@ const Contact = () => {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Outline your vision, engineering requirements, or timeline..."
-                  className="w-full px-4 py-3.5 rounded-xl bg-[#101525] border border-[rgba(255,255,255,0.12)] text-[#F4F1EA] text-sm font-sans focus:outline-none focus:border-[#FF634E] focus:ring-1 focus:ring-[#FF634E] transition-colors placeholder:text-[#A8B0BF]/60 resize-none"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#080808] border border-[#392630] text-[#F5F1F2] text-sm font-sans focus:outline-none focus:border-[#8F3555] focus:ring-1 focus:ring-[#8F3555] transition-colors placeholder:text-[#A99DA2]/50 resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={sent}
-                className="w-full py-4 rounded-xl bg-[#FF634E] hover:bg-[#FF9A80] text-[#141B2D] font-serif font-bold tracking-wider uppercase text-sm transition-all duration-300 shadow-[0_0_20px_rgba(255,101,74,0.4)] flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-4 rounded-xl bg-gradient-to-r from-[#381322] via-[#70243F] to-[#8F3555] hover:from-[#70243F] hover:to-[#8F3555] border border-[#B76E79]/40 text-[#F5F1F2] font-serif font-bold tracking-wider uppercase text-sm transition-all duration-300 shadow-[0_0_24px_rgba(112,36,63,0.45)] flex items-center justify-center gap-2 cursor-pointer"
                 data-cursor="pointer"
               >
                 {sent ? (
                   <>
-                    <Check className="w-4 h-4 text-[#141B2D]" />
+                    <Check className="w-4 h-4 text-[#E8DCE0]" />
                     <span>TRANSMISSION RECEIVED</span>
                   </>
                 ) : (
                   <>
                     <span>SEND MESSAGE</span>
-                    <Send className="w-4 h-4 text-[#141B2D]" />
+                    <Send className="w-4 h-4 text-[#E8DCE0]" />
                   </>
                 )}
               </button>
