@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { GraduationCap, BookOpen, Award, Calendar, MapPin } from 'lucide-react';
+import Card3D from './Card3D';
 
 const Education = () => {
   const secondaryMilestones = [
@@ -83,7 +84,14 @@ const Education = () => {
           transition={{ duration: 0.55, ease: 'easeOut' }}
           className="group mb-7"
         >
-          <div className="p-[1px] rounded-2xl bg-gradient-to-br from-[#70243F]/75 via-[#392630] to-[#B76E79]/40 hover:from-[#8F3555] hover:via-[#70243F]/75 hover:to-[#B76E79]/70 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.65)] hover:shadow-[0_24px_55px_rgba(0,0,0,0.8),0_0_26px_rgba(112,36,63,0.25)] hover:-translate-y-1">
+          <Card3D
+            maxTilt={2}
+            hoverLift={-4}
+            hoverScale={1.004}
+            glow={true}
+            glowColor="rgba(112, 36, 63, 0.24)"
+          >
+            <div className="p-[1px] rounded-2xl bg-gradient-to-br from-[#70243F]/75 via-[#392630] to-[#B76E79]/40 hover:from-[#8F3555] hover:via-[#70243F]/75 hover:to-[#B76E79]/70 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.65)] hover:shadow-[0_24px_55px_rgba(0,0,0,0.8),0_0_26px_rgba(112,36,63,0.25)]">
             <div className="relative rounded-[15px] bg-gradient-to-br from-[#21151B]/95 via-[#171217]/98 to-[#110D10]/98 p-7 sm:p-10 overflow-hidden">
               <div
                 aria-hidden="true"
@@ -146,6 +154,7 @@ const Education = () => {
               </div>
             </div>
           </div>
+          </Card3D>
         </motion.article>
 
         {/* 2. Secondary Milestones */}
@@ -161,7 +170,15 @@ const Education = () => {
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: 'easeOut' }}
                 className="group h-full"
               >
-                <div className="h-full p-[1px] rounded-2xl bg-gradient-to-br from-[#392630] via-[#392630]/60 to-[#70243F]/30 hover:from-[#8F3555] hover:via-[#70243F]/50 hover:to-[#B76E79]/45 transition-all duration-500 shadow-[0_14px_35px_rgba(0,0,0,0.55)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.75)] hover:-translate-y-1">
+                <Card3D
+                  maxTilt={3}
+                  hoverLift={-5}
+                  hoverScale={1.008}
+                  glow={true}
+                  glowColor="rgba(112, 36, 63, 0.20)"
+                  className="h-full"
+                >
+                  <div className="h-full p-[1px] rounded-2xl bg-gradient-to-br from-[#392630] via-[#392630]/60 to-[#70243F]/30 hover:from-[#8F3555] hover:via-[#70243F]/50 hover:to-[#B76E79]/45 transition-all duration-500 shadow-[0_14px_35px_rgba(0,0,0,0.55)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.75)]">
                   <div className="relative h-full rounded-[15px] bg-gradient-to-br from-[#21151B]/90 via-[#171217]/95 to-[#110D10]/95 p-6 sm:p-8 flex flex-col justify-between gap-6">
                     <div
                       aria-hidden="true"
@@ -214,6 +231,7 @@ const Education = () => {
                     </div>
                   </div>
                 </div>
+                </Card3D>
               </motion.article>
             );
           })}

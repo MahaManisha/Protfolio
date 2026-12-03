@@ -1,11 +1,4 @@
-import { useRef } from 'react';
-import { 
-  motion, 
-  useMotionValue, 
-  useSpring, 
-  useTransform, 
-  useMotionTemplate 
-} from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Sparkles,
   Layout,
@@ -17,96 +10,7 @@ import {
   Code2
 } from 'lucide-react';
 import ParticleBackground from './ParticleBackground';
-
-const Card3D = ({ 
-  children, 
-  className = "", 
-  maxTilt = 5, 
-  glow = true, 
-  glowColor = "rgba(112, 36, 63, 0.24)" 
-}) => {
-  const cardRef = useRef(null);
-  
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const isHovered = useMotionValue(0);
-
-  const springConfig = { stiffness: 220, damping: 24, mass: 0.7 };
-  const smoothX = useSpring(mouseX, springConfig);
-  const smoothY = useSpring(mouseY, springConfig);
-  const smoothHover = useSpring(isHovered, springConfig);
-
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [maxTilt, -maxTilt]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-maxTilt, maxTilt]);
-  const translateY = useTransform(smoothHover, [0, 1], [0, -8]);
-  const scale = useTransform(smoothHover, [0, 1], [1, 1.012]);
-
-  const glarePercentX = useTransform(smoothX, [-0.5, 0.5], [10, 90]);
-  const glarePercentY = useTransform(smoothY, [-0.5, 0.5], [10, 90]);
-  const glareOpacity = useTransform(smoothHover, [0, 1], [0, 0.35]);
-
-  const glareBackground = useMotionTemplate`radial-gradient(circle 350px at ${glarePercentX}% ${glarePercentY}%, rgba(232, 220, 224, 0.16) 0%, rgba(143, 53, 85, 0.18) 35%, transparent 75%)`;
-  const ambientBackground = useMotionTemplate`radial-gradient(circle 500px at ${glarePercentX}% ${glarePercentY}%, ${glowColor} 0%, rgba(17, 13, 16, 0.10) 55%, transparent 80%)`;
-  const ambientOpacity = useTransform(smoothHover, [0, 1], [0.35, 0.92]);
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const relativeX = (e.clientX - rect.left) / rect.width - 0.5;
-    const relativeY = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(relativeX);
-    mouseY.set(relativeY);
-  };
-
-  const handleMouseEnter = () => {
-    isHovered.set(1);
-  };
-
-  const handleMouseLeave = () => {
-    isHovered.set(0);
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  return (
-    <div style={{ perspective: 1200 }} className="h-full">
-      <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          y: translateY,
-          scale,
-          transformStyle: "preserve-3d"
-        }}
-        className={`relative ${className}`}
-      >
-        {glow && (
-          <motion.div
-            className="absolute -inset-3.5 rounded-3xl blur-2xl pointer-events-none -z-10"
-            style={{
-              opacity: ambientOpacity,
-              background: ambientBackground
-            }}
-          />
-        )}
-
-        <motion.div
-          className="absolute inset-0 rounded-2xl pointer-events-none z-30"
-          style={{
-            opacity: glareOpacity,
-            background: glareBackground
-          }}
-        />
-
-        {children}
-      </motion.div>
-    </div>
-  );
-};
+import Card3D from './Card3D';
 
 const Skills = () => {
   const specializations = [

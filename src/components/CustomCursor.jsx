@@ -1,17 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const CustomCursor = () => {
   const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [cursorType, setCursorType] = useState('default');
   const [isVisible, setIsVisible] = useState(false);
+  const visibleRef = useRef(false);
 
   useEffect(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
 
     const onMouseMove = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setIsVisible(true);
+      }
 
       const target = e.target.closest('[data-cursor], a, button');
       if (target) {
@@ -22,10 +32,17 @@ const CustomCursor = () => {
       }
     };
 
-    const onMouseLeave = () => setIsVisible(false);
-    const onMouseEnter = () => setIsVisible(true);
+    const onMouseLeave = () => {
+      visibleRef.current = false;
+      setIsVisible(false);
+    };
 
-    window.addEventListener('mousemove', onMouseMove);
+    const onMouseEnter = () => {
+      visibleRef.current = true;
+      setIsVisible(true);
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
     document.addEventListener('mouseenter', onMouseEnter);
 
@@ -34,7 +51,7 @@ const CustomCursor = () => {
       document.removeEventListener('mouseleave', onMouseLeave);
       document.removeEventListener('mouseenter', onMouseEnter);
     };
-  }, [isVisible]);
+  }, []);
 
   if (!isVisible) return null;
 
@@ -50,10 +67,10 @@ const CustomCursor = () => {
           y: mousePosition.y - (isExpanded ? 24 : 16),
           width: isExpanded ? 48 : 32,
           height: isExpanded ? 48 : 32,
-          backgroundColor: isExpanded ? 'rgba(112, 36, 63, 0.24)' : 'rgba(23, 18, 23, 0.55)',
+          backgroundColor: isExpanded ? 'rgba(112, 36, 63, 0.22)' : 'rgba(23, 18, 23, 0.50)',
           borderColor: isExpanded ? '#B76E79' : 'rgba(143, 53, 85, 0.65)',
         }}
-        transition={{ type: 'spring', damping: 28, stiffness: 350, mass: 0.4 }}
+        transition={{ type: 'spring', damping: 28, stiffness: 360, mass: 0.35 }}
       />
       {/* Center dusty rose pinpoint */}
       <motion.div

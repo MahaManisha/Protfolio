@@ -14,6 +14,7 @@ import {
   X
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import Card3D from './Card3D';
 
 // ==========================================
 // 1. VERIFIED COMPLETE 7-PROJECT REPOSITORY
@@ -239,6 +240,18 @@ const ProjectModal = ({ project, onClose }) => {
           </p>
         </div>
 
+        <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#392630] mb-6 bg-[#110D10] shadow-[0_14px_32px_rgba(0,0,0,0.65)]">
+          <img
+            src={project.image}
+            alt={`${project.title} showcase`}
+            className="w-full h-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#171217]/80 via-transparent to-transparent pointer-events-none"
+          />
+        </div>
+
         <div className="mb-6 p-5 rounded-2xl bg-[#110D10]/90 border border-[#392630]">
           <p className="text-xs sm:text-sm text-[#A99DA2] font-normal leading-relaxed">
             {project.detailedDescription}
@@ -421,16 +434,25 @@ const Projects = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="group relative rounded-3xl bg-[#171217]/95 backdrop-blur-2xl border border-[#392630] hover:border-[#8F3555] transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(232,220,224,0.10),0_20px_45px_rgba(0,0,0,0.65)] hover:shadow-[inset_0_1px_1px_rgba(232,220,224,0.18),0_25px_55px_rgba(112,36,63,0.22)] hover:-translate-y-2 h-full"
+                className="h-full"
               >
-                <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-[#E8DCE0]/22 to-transparent pointer-events-none z-20" />
-                <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#381322] via-[#70243F] to-[#B76E79] opacity-85 group-hover:opacity-100 transition-opacity z-20" />
-
-                {/* Project Visual Preview Container */}
-                <div 
-                  onClick={() => setSelectedProject(project)}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#110D10] border-b border-[#392630] cursor-pointer"
+                <Card3D
+                  maxTilt={3.5}
+                  hoverLift={-6}
+                  hoverScale={1.01}
+                  glow={true}
+                  glowColor="rgba(112, 36, 63, 0.25)"
+                  className="h-full"
                 >
+                  <div className="group relative rounded-3xl bg-[#171217]/95 backdrop-blur-2xl border border-[#392630] hover:border-[#8F3555] transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(232,220,224,0.10),0_22px_50px_rgba(0,0,0,0.72)] hover:shadow-[inset_0_1px_1px_rgba(232,220,224,0.18),0_28px_60px_rgba(112,36,63,0.26)] h-full">
+                    <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-[#E8DCE0]/22 to-transparent pointer-events-none z-20" />
+                    <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#381322] via-[#70243F] to-[#B76E79] opacity-85 group-hover:opacity-100 transition-opacity z-20" />
+
+                    {/* Project Visual Preview Container */}
+                    <div 
+                      onClick={() => setSelectedProject(project)}
+                      className="relative aspect-[3/2] w-full overflow-hidden bg-[#110D10] border-b border-[#392630] cursor-pointer"
+                    >
                   <img
                     src={project.image}
                     alt={`${project.title} preview`}
@@ -533,8 +555,9 @@ const Projects = () => {
                       </div>
                     )}
                   </div>
-
                 </div>
+              </div>
+            </Card3D>
               </motion.div>
             ))}
           </AnimatePresence>

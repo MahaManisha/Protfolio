@@ -291,3 +291,19 @@
     left: 180%;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gloss-reflection::after,
+  .gloss-coral-reflection::after,
+  .gloss-button::after,
+  .light-ribbon,
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+    transition: none !important;
+  }
+}

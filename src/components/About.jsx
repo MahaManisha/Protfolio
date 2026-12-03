@@ -1,12 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { 
-  motion, 
-  useInView, 
-  useMotionValue, 
-  useSpring, 
-  useTransform, 
-  useMotionTemplate 
-} from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { 
   GraduationCap, 
   Building2, 
@@ -21,14 +14,16 @@ import {
   Sparkles 
 } from 'lucide-react';
 import ParticleBackground from './ParticleBackground';
+import Card3D from './Card3D';
 
 const AnimatedStat = ({ end, duration = 2.4, decimals = 0, suffix = "" }) => {
+  const shouldReduceMotion = useReducedMotion();
   const [count, setCount] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-30px" });
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || shouldReduceMotion) return undefined;
 
     let startTime;
     let animationFrame;
@@ -49,103 +44,15 @@ const AnimatedStat = ({ end, duration = 2.4, decimals = 0, suffix = "" }) => {
 
     animationFrame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationFrame);
-  }, [isInView, end, duration]);
+  }, [isInView, end, duration, shouldReduceMotion]);
+
+  const value = shouldReduceMotion ? end : count;
 
   return (
     <span ref={ref}>
-      {decimals > 0 ? count.toFixed(decimals) : Math.floor(count)}
+      {decimals > 0 ? value.toFixed(decimals) : Math.floor(value)}
       {suffix}
     </span>
-  );
-};
-
-const Card3D = ({ 
-  children, 
-  className = "", 
-  maxTilt = 5, 
-  glow = true, 
-  glowColor = "rgba(112, 36, 63, 0.24)" 
-}) => {
-  const cardRef = useRef(null);
-  
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const isHovered = useMotionValue(0);
-
-  const springConfig = { stiffness: 240, damping: 26, mass: 0.65 };
-  const smoothX = useSpring(mouseX, springConfig);
-  const smoothY = useSpring(mouseY, springConfig);
-  const smoothHover = useSpring(isHovered, springConfig);
-
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [maxTilt, -maxTilt]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-maxTilt, maxTilt]);
-  const translateY = useTransform(smoothHover, [0, 1], [0, -6]);
-  const scale = useTransform(smoothHover, [0, 1], [1, 1.01]);
-
-  const glarePercentX = useTransform(smoothX, [-0.5, 0.5], [15, 85]);
-  const glarePercentY = useTransform(smoothY, [-0.5, 0.5], [15, 85]);
-  const glareOpacity = useTransform(smoothHover, [0, 1], [0, 0.35]);
-
-  const glareBackground = useMotionTemplate`radial-gradient(circle 320px at ${glarePercentX}% ${glarePercentY}%, rgba(232, 220, 224, 0.16) 0%, rgba(143, 53, 85, 0.16) 35%, transparent 75%)`;
-  const ambientBackground = useMotionTemplate`radial-gradient(circle 460px at ${glarePercentX}% ${glarePercentY}%, ${glowColor} 0%, rgba(17, 13, 16, 0.10) 55%, transparent 80%)`;
-  const ambientOpacity = useTransform(smoothHover, [0, 1], [0.35, 0.90]);
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const relativeX = (e.clientX - rect.left) / rect.width - 0.5;
-    const relativeY = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(relativeX);
-    mouseY.set(relativeY);
-  };
-
-  const handleMouseEnter = () => {
-    isHovered.set(1);
-  };
-
-  const handleMouseLeave = () => {
-    isHovered.set(0);
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  return (
-    <div style={{ perspective: 1200 }} className="h-full">
-      <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          y: translateY,
-          scale,
-          transformStyle: "preserve-3d"
-        }}
-        className={`relative ${className}`}
-      >
-        {glow && (
-          <motion.div
-            className="absolute -inset-3 rounded-3xl blur-2xl pointer-events-none -z-10"
-            style={{
-              opacity: ambientOpacity,
-              background: ambientBackground
-            }}
-          />
-        )}
-
-        <motion.div
-          className="absolute inset-0 rounded-2xl pointer-events-none z-30"
-          style={{
-            opacity: glareOpacity,
-            background: glareBackground
-          }}
-        />
-
-        {children}
-      </motion.div>
-    </div>
   );
 };
 
@@ -174,7 +81,7 @@ const About = () => {
   const statistics = [
     {
       label: "Academic CGPA",
-      value: 8.36,
+      value: 8.38,
       suffix: "",
       decimals: 2,
       sub: "B.E. Computer Science • NEC",
@@ -182,24 +89,24 @@ const About = () => {
     },
     {
       label: "Verified Projects",
-      value: 6,
-      suffix: "+",
+      value: 7,
+      suffix: "",
       decimals: 0,
-      sub: "Full-Stack & Edge AI Platforms",
+      sub: "Full-Stack, AI & Mobile Systems",
       icon: <FolderGit2 className="w-5 h-5 text-[#E8DCE0]" />
     },
     {
-      label: "Professional Roles",
-      value: 3,
-      suffix: "+",
+      label: "Experiences",
+      value: 2,
+      suffix: "",
       decimals: 0,
-      sub: "Freelance Fiverr & IE Club Lead",
+      sub: "Infosys Springboard & Freelance",
       icon: <Briefcase className="w-5 h-5 text-[#B76E79]" />
     },
     {
-      label: "Certifications",
-      value: 10,
-      suffix: "+",
+      label: "Credentials",
+      value: 6,
+      suffix: "",
       decimals: 0,
       sub: "NPTEL Discipline Star & Cloud",
       icon: <Award className="w-5 h-5 text-[#E8DCE0]" />
@@ -368,7 +275,7 @@ const About = () => {
                           </span>
                           <div className="flex items-baseline gap-2 mt-0.5">
                             <span className="text-3xl sm:text-4xl font-serif font-extrabold bg-gradient-to-r from-[#F5F1F2] via-[#E8DCE0] to-[#B76E79] bg-clip-text text-transparent">
-                              8.36
+                              8.38
                             </span>
                             <span className="text-xs font-mono text-[#B76E79] font-bold">
                               / 10.0 CGPA

@@ -1,34 +1,38 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
+  const [activeSection, setActiveSection] = useState('');
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      // Detect active section
-      const sections = ['about', 'skills', 'architecture', 'projects', 'experience', 'certifications', 'contact'];
-      const scrollPosition = window.scrollY + 200;
+      const sections = ['hero', 'about', 'skills', 'architecture', 'projects', 'experience', 'education', 'certifications', 'contact'];
+      const scrollPosition = window.scrollY + 220;
 
+      let matched = '';
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
+            matched = section === 'hero' ? '' : section;
             break;
           }
         }
       }
+      setActiveSection(matched);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -174,6 +178,13 @@ const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Hairline Burgundy Scroll Progress Indicator */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-gradient-to-r from-[#70243F] via-[#B76E79] to-[#E8DCE0] pointer-events-none"
+      />
     </header>
   );
 };

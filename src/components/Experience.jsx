@@ -7,6 +7,7 @@ import {
   Building2,
   Cpu
 } from 'lucide-react';
+import Card3D from './Card3D';
 
 const Experience = () => {
   const experiences = [
@@ -124,7 +125,14 @@ const Experience = () => {
               >
                 <div className="absolute -left-[22px] sm:-left-[31px] top-8 w-2.5 h-2.5 rounded-full bg-[#110D10] ring-2 ring-[#8F3555] group-hover:bg-[#B76E79] group-hover:ring-[#E8DCE0] transition-all duration-300" />
 
-                <div className="p-[1px] rounded-2xl bg-gradient-to-br from-[#392630] via-[#392630]/60 to-[#70243F]/45 group-hover:from-[#8F3555] group-hover:via-[#70243F]/60 group-hover:to-[#B76E79]/60 transition-all duration-500 shadow-[0_18px_42px_rgba(0,0,0,0.60)] group-hover:shadow-[0_24px_52px_rgba(0,0,0,0.75),0_0_26px_rgba(112,36,63,0.22)] group-hover:-translate-y-1">
+                <Card3D
+                  maxTilt={2}
+                  hoverLift={-4}
+                  hoverScale={1.004}
+                  glow={true}
+                  glowColor="rgba(112, 36, 63, 0.22)"
+                >
+                  <div className="p-[1px] rounded-2xl bg-gradient-to-br from-[#392630] via-[#392630]/60 to-[#70243F]/45 group-hover:from-[#8F3555] group-hover:via-[#70243F]/60 group-hover:to-[#B76E79]/60 transition-all duration-500 shadow-[0_18px_42px_rgba(0,0,0,0.60)] group-hover:shadow-[0_24px_52px_rgba(0,0,0,0.75),0_0_26px_rgba(112,36,63,0.22)]">
                   <div className="relative rounded-[15px] bg-gradient-to-br from-[#21151B]/95 via-[#171217]/98 to-[#110D10]/98 p-6 sm:p-8 overflow-hidden">
                     <div
                       aria-hidden="true"
@@ -225,7 +233,8 @@ const Experience = () => {
                     </div>
 
                   </div>
-                </div>
+                  </div>
+                </Card3D>
               </motion.article>
             );
           })}
