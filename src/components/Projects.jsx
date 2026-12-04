@@ -44,26 +44,26 @@ const projectsData = [
   },
   {
     id: "02",
-    title: "DriveWise AI Safety Monitor",
-    category: "Artificial Intelligence / Computer Vision",
-    types: ["all", "ai"],
-    specialLabel: "EDGE AI & COMPUTER VISION",
-    badgeType: "ai",
-    image: "/images/projects/drivewise-ai-safety-monitor.jpg",
-    icon: <Cpu className="w-5 h-5 text-[#B76E79]" />,
-    description: "Real-time edge driver safety monitor detecting dangerous driver fatigue, eye closure, and distraction using Python, OpenCV facial landmarks (EAR calculations), YOLOv8 object detection, and state-aware voice alerts.",
-    detailedDescription: "DriveWise AI Safety Monitor is an edge-first computer vision and audio safety platform. It continuously processes video streams to compute Eye Aspect Ratio (EAR) across consecutive frames to detect micro-sleeps, uses 3D head pose estimation (solvePnP) for driver inattention tracking, runs DeepFace for facial fatigue classification, and executes a lightweight YOLOv8 model to detect cellphone usage while driving, reinforced by a React + Vite live telemetry dashboard.",
+    title: "Uyaruvu Payanam",
+    category: "Software Development / Career Guidance",
+    types: ["all", "fullstack"],
+    specialLabel: "COMMUNITY IMPACT & GUIDANCE",
+    badgeType: "guidance",
+    image: "/images/projects/uyarvu-payanam-guidance.jpg",
+    icon: <GraduationCap className="w-5 h-5 text-[#B76E79]" />,
+    description: "A comprehensive data-driven career guidance platform designed for Tamil Nadu students (Classes 5–12), featuring milestone roadmaps, dynamic college discovery, scholarship alerts, and TNEA cutoff analytics.",
+    detailedDescription: "Uyaruvu Payanam ('Ascending Journey') is a data-driven educational guidance platform created to bridge the critical information gap for students across Tamil Nadu (Classes 5–12). It provides structured milestone guidance for 4 critical transitions (After 5th, 8th, 10th, and 12th standards), a verified directory of Tamil Nadu colleges with course mapping, real-time government and private scholarship matching, and TNEA cutoff analysis for engineering admissions.",
     features: [
-      "Real-time driver fatigue and drowsiness monitoring via geometric Eye Aspect Ratio (EAR) calculations.",
-      "Head Yaw and 3D head pose estimation using solvePnP to monitor head nodding and driver distraction.",
-      "Real-time facial emotion and fatigue state classification using DeepFace.",
-      "YOLOv8 edge object detection identifying active cellphone usage (RISK_PHONE).",
-      "Real-time audio telemetry analyzing continuous driver speech and passenger distraction.",
-      "State-aware voice TTS alerting with tiered risk scoring and Vite React telemetry dashboard."
+      "Milestone-based guidance roadmaps for critical transitions (After 5th, 8th, 10th, and 12th standards).",
+      "Dynamic College Finder with verified registry of Tamil Nadu institutions filterable by district and fees.",
+      "Course Mapping Engine providing accurate institution-specific course listings.",
+      "Real-time scholarship alerts and automated eligibility matching for government and private financial aid.",
+      "TNEA Cutoff Analysis with data-driven admission trends and historical marks insights.",
+      "Unified Admin Ecosystem for counselors to bulk-import college data and publish verified aid opportunities."
     ],
-    tech: ["Python", "OpenCV", "MediaPipe", "YOLOv8", "DeepFace", "NumPy", "Sounddevice", "React.js", "Vite"],
-    githubUrl: "https://github.com/MahaManisha/DRIVEWISE-AI-Project.git",
-    liveDemoUrl: null
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "REST APIs", "Vite", "Tailwind CSS"],
+    githubUrl: "https://github.com/MahaManisha/Uyarvu-Payanam.git",
+    liveDemoUrl: "https://uyarvu-payanam-phi.vercel.app/"
   },
   {
     id: "03",
@@ -89,6 +89,29 @@ const projectsData = [
   },
   {
     id: "04",
+    title: "DriveWise AI Safety Monitor",
+    category: "Artificial Intelligence / Computer Vision",
+    types: ["all", "ai"],
+    specialLabel: "EDGE AI & COMPUTER VISION",
+    badgeType: "ai",
+    image: "/images/projects/drivewise-ai-safety-monitor.jpg",
+    icon: <Cpu className="w-5 h-5 text-[#B76E79]" />,
+    description: "Real-time edge driver safety monitor detecting dangerous driver fatigue, eye closure, and distraction using Python, OpenCV facial landmarks (EAR calculations), YOLOv8 object detection, and state-aware voice alerts.",
+    detailedDescription: "DriveWise AI Safety Monitor is an edge-first computer vision and audio safety platform. It continuously processes video streams to compute Eye Aspect Ratio (EAR) across consecutive frames to detect micro-sleeps, uses 3D head pose estimation (solvePnP) for driver inattention tracking, runs DeepFace for facial fatigue classification, and executes a lightweight YOLOv8 model to detect cellphone usage while driving, reinforced by a React + Vite live telemetry dashboard.",
+    features: [
+      "Real-time driver fatigue and drowsiness monitoring via geometric Eye Aspect Ratio (EAR) calculations.",
+      "Head Yaw and 3D head pose estimation using solvePnP to monitor head nodding and driver distraction.",
+      "Real-time facial emotion and fatigue state classification using DeepFace.",
+      "YOLOv8 edge object detection identifying active cellphone usage (RISK_PHONE).",
+      "Real-time audio telemetry analyzing continuous driver speech and passenger distraction.",
+      "State-aware voice TTS alerting with tiered risk scoring and Vite React telemetry dashboard."
+    ],
+    tech: ["Python", "OpenCV", "MediaPipe", "YOLOv8", "DeepFace", "NumPy", "Sounddevice", "React.js", "Vite"],
+    githubUrl: "https://github.com/MahaManisha/DRIVEWISE-AI-Project.git",
+    liveDemoUrl: null
+  },
+  {
+    id: "05",
     title: "Government Subsidy & Grant Tracking",
     category: "Enterprise Full Stack / Infosys Springboard",
     types: ["all", "fullstack"],
@@ -112,7 +135,7 @@ const projectsData = [
     liveDemoUrl: null
   },
   {
-    id: "05",
+    id: "06",
     title: "Gamified Habit Tracker",
     category: "Mobile Application Development",
     types: ["all", "mobile"],
@@ -131,29 +154,6 @@ const projectsData = [
     ],
     tech: ["Flutter", "Dart", "Firebase Firestore", "Firebase Authentication", "Cloud Sync", "Mobile UI"],
     githubUrl: "https://github.com/MahaManisha/Habit-Quest.git",
-    liveDemoUrl: null
-  },
-  {
-    id: "06",
-    title: "Uyaruvu Payanam",
-    category: "Software Development / Career Guidance",
-    types: ["all", "fullstack"],
-    specialLabel: "COMMUNITY IMPACT & GUIDANCE",
-    badgeType: "guidance",
-    image: "/images/projects/uyarvu-payanam-guidance.jpg",
-    icon: <GraduationCap className="w-5 h-5 text-[#B76E79]" />,
-    description: "A comprehensive data-driven career guidance platform designed for Tamil Nadu students (Classes 5–12), featuring milestone roadmaps, dynamic college discovery, scholarship alerts, and TNEA cutoff analytics.",
-    detailedDescription: "Uyaruvu Payanam ('Ascending Journey') is a data-driven educational guidance platform created to bridge the critical information gap for students across Tamil Nadu (Classes 5–12). It provides structured milestone guidance for 4 critical transitions (After 5th, 8th, 10th, and 12th standards), a verified directory of Tamil Nadu colleges with course mapping, real-time government and private scholarship matching, and TNEA cutoff analysis for engineering admissions.",
-    features: [
-      "Milestone-based guidance roadmaps for critical transitions (After 5th, 8th, 10th, and 12th standards).",
-      "Dynamic College Finder with verified registry of Tamil Nadu institutions filterable by district and fees.",
-      "Course Mapping Engine providing accurate institution-specific course listings.",
-      "Real-time scholarship alerts and automated eligibility matching for government and private financial aid.",
-      "TNEA Cutoff Analysis with data-driven admission trends and historical marks insights.",
-      "Unified Admin Ecosystem for counselors to bulk-import college data and publish verified aid opportunities."
-    ],
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "REST APIs", "Vite", "Tailwind CSS"],
-    githubUrl: "https://github.com/MahaManisha/Uyarvu-Payanam.git",
     liveDemoUrl: null
   },
   {
